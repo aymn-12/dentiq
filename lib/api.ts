@@ -7,7 +7,7 @@ import {
   CreatedOrderResponse,
 } from '../types';
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://dentiq1.onrender.com/api';
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 
 /**
  * Fetch products from GET /api/products
