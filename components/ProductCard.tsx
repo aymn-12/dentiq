@@ -52,7 +52,7 @@ export default function ProductCard({ product, categoryName, priority = false }:
   };
 
   return (
-    <div className="group relative rounded-2xl overflow-hidden border border-slate-200/80 bg-white shadow-2xs hover:border-sky-300 hover:shadow-lg hover:shadow-sky-500/5 transition-all duration-300 flex flex-col justify-between">
+    <div className="group relative rounded-2xl overflow-hidden border border-slate-200/80 bg-white shadow-2xs hover:border-sky-300 hover:shadow-lg hover:shadow-sky-500/5 transition-all duration-300 flex flex-col justify-between container-type:inline-size">
       {/* Top Image Container */}
       <div className="relative aspect-4/3 w-full bg-slate-50 overflow-hidden">
         <Image
@@ -60,7 +60,7 @@ export default function ProductCard({ product, categoryName, priority = false }:
           alt={product.name}
           fill
           priority={priority}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          sizes="(max-width: 639px) 100vw, (max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw"
           onError={() => setImgError(true)}
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
@@ -69,7 +69,7 @@ export default function ProductCard({ product, categoryName, priority = false }:
         <div className="absolute top-3 right-3 z-10 flex flex-col gap-1 items-end">
           {isAvailable ? (
             <Badge variant="success" className="shadow-xs backdrop-blur-md">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 ml-1.5 animate-pulse"></span>
+              <span className="w-1.5 h-1.5 sm:w-1 sm:h-1 rounded-full bg-emerald-500 ml-1.5 animate-pulse"></span>
               متوفر ({product.stock})
             </Badge>
           ) : (
@@ -88,7 +88,7 @@ export default function ProductCard({ product, categoryName, priority = false }:
         {/* Quick View Hover Overlay */}
         <Link
           href={`/products/${product._id}`}
-          className="absolute inset-0 bg-slate-900/15 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]"
+          className="absolute inset-0 bg-slate-900/15 opacity-0 group-hover:opacity-100 lg:group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]"
         >
           <span className="bg-white/95 text-slate-900 text-xs font-bold px-3.5 py-2 rounded-xl shadow-md flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-transform">
             <Eye className="w-4 h-4 text-sky-600" /> عرض المواصفات
@@ -129,19 +129,19 @@ export default function ProductCard({ product, categoryName, priority = false }:
                   <button
                     type="button"
                     onClick={() => setSelectedQty((q) => Math.max(1, q - 1))}
-                    className="w-7 h-8 flex items-center justify-center text-slate-600 hover:bg-slate-200 transition-colors"
+                    className="w-10 h-10 sm:w-7 sm:h-8 flex items-center justify-center text-slate-600 hover:bg-slate-200 active:bg-slate-300 transition-colors"
                     aria-label="إنقاص"
                   >
-                    <Minus className="w-3 h-3" />
+                    <Minus className="w-4 h-4 sm:w-3 sm:h-3" />
                   </button>
-                  <span className="w-7 text-center text-xs font-bold text-slate-800">{selectedQty}</span>
+                  <span className="w-8 text-center text-xs font-bold text-slate-800">{selectedQty}</span>
                   <button
                     type="button"
                     onClick={() => setSelectedQty((q) => Math.min(product.stock, q + 1))}
-                    className="w-7 h-8 flex items-center justify-center text-slate-600 hover:bg-slate-200 transition-colors"
+                    className="w-10 h-10 sm:w-7 sm:h-8 flex items-center justify-center text-slate-600 hover:bg-slate-200 active:bg-slate-300 transition-colors"
                     aria-label="زيادة"
                   >
-                    <Plus className="w-3 h-3" />
+                    <Plus className="w-4 h-4 sm:w-3 sm:h-3" />
                   </button>
                 </div>
 

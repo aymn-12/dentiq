@@ -51,8 +51,8 @@ export default async function HomePage() {
       {/* 1. HERO SECTION WITH CLEAN IMAGE ONLY */}
       <section className="relative pt-10 pb-20 lg:py-24 bg-gradient-to-b from-sky-50/70 via-white to-slate-50 border-b border-slate-100 overflow-hidden">
         {/* Ambient Gradient Orbs */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-sky-400/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 right-10 w-[350px] h-[350px] bg-sky-600/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] sm:w-[350px] sm:h-[350px] md:w-[400px] md:h-[400px] lg:w-[500px] lg:h-[500px] bg-sky-400/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 right-10 w-[250px] h-[250px] sm:w-[300px] sm:h-[300px] md:w-[350px] md:h-[350px] bg-sky-600/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -76,8 +76,8 @@ export default async function HomePage() {
                 </p>
               </div>
 
-              {/* Bookora Style Hero Search Bar */}
-              <div className="relative max-w-2xl">
+               {/* Bookora Style Hero Search Bar */}
+               <div className="relative max-w-full sm:max-w-xl md:max-w-2xl">
                 <div className="relative group">
                   <div className="absolute -inset-1 bg-gradient-to-r from-sky-500/30 via-sky-400/20 to-sky-600/30 rounded-2xl opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-500" />
                   <form
@@ -116,15 +116,15 @@ export default async function HomePage() {
               {/* Quick Trust Badges Bar */}
               <div className="pt-6 grid grid-cols-3 gap-4 border-t border-slate-200/60">
                 <div className="flex items-center space-x-2 space-x-reverse text-xs font-bold text-slate-700">
-                  <BadgeCheck className="w-4.5 h-4.5 text-sky-600 shrink-0" />
+                  <BadgeCheck className="w-5 h-5 sm:w-4.5 sm:h-4.5 text-sky-600 shrink-0" />
                   <span>معتمد أخصائياً</span>
                 </div>
                 <div className="flex items-center space-x-2 space-x-reverse text-xs font-bold text-slate-700">
-                  <Truck className="w-4.5 h-4.5 text-sky-600 shrink-0" />
+                  <Truck className="w-5 h-5 sm:w-4.5 sm:h-4.5 text-sky-600 shrink-0" />
                   <span>شحن لكافة المناطق</span>
                 </div>
                 <div className="flex items-center space-x-2 space-x-reverse text-xs font-bold text-slate-700">
-                  <ShieldCheck className="w-4.5 h-4.5 text-sky-600 shrink-0" />
+                  <ShieldCheck className="w-5 h-5 sm:w-4.5 sm:h-4.5 text-sky-600 shrink-0" />
                   <span>طلب مباشر مؤكد</span>
                 </div>
               </div>
@@ -184,8 +184,8 @@ export default async function HomePage() {
             {categories.map((cat) => (
               <Link key={cat._id} href={`/products?category=${cat._id}`} className="group">
                 <Card className="p-5 text-center flex flex-col items-center justify-center space-y-3 hover:border-sky-300 hover:shadow-md transition-all duration-300">
-                  <div className="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center group-hover:bg-sky-600 group-hover:text-white group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-2xs">
-                    <Layers className="w-6 h-6" />
+                  <div className="w-12 h-12 sm:w-10 sm:h-10 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center group-hover:bg-sky-600 group-hover:text-white group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-2xs">
+                    <Layers className="w-6 h-6 sm:w-5 sm:h-5" />
                   </div>
                   <span className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-sky-600 transition-colors line-clamp-1">
                     {cat.name}

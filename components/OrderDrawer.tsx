@@ -123,7 +123,7 @@ export default function OrderDrawer() {
       <div className="absolute inset-0" onClick={handleResetAndClose} />
 
       {/* Drawer Container */}
-      <div className="relative w-full max-w-lg bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-300">
+      <div className="relative w-full max-w-lg lg:max-w-md xl:max-w-lg bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-300 container-type:inline-size">
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
           <div className="flex items-center space-x-2 space-x-reverse">
@@ -141,7 +141,7 @@ export default function OrderDrawer() {
           </div>
           <button
             onClick={handleResetAndClose}
-            className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-200/50 rounded-lg transition-colors"
+            className="p-3 sm:p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-200/50 rounded-lg transition-colors"
             aria-label="إغلاق"
           >
             <X className="w-5 h-5" />
@@ -161,8 +161,8 @@ export default function OrderDrawer() {
           {/* STEP 1: SUCCESS CONFIRMATION */}
           {step === 'success' ? (
             <div className="py-8 text-center space-y-5">
-              <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-inner">
-                <CheckCircle2 className="w-10 h-10" />
+              <div className="w-14 h-14 sm:w-16 sm:h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-inner">
+                <CheckCircle2 className="w-8 h-8 sm:w-10 sm:h-10" />
               </div>
               <div className="space-y-2">
                 <h4 className="text-xl font-extrabold text-slate-900">تم إرسال الطلب بنجاح!</h4>
@@ -192,8 +192,8 @@ export default function OrderDrawer() {
             <div className="space-y-4">
               {items.length === 0 ? (
                 <div className="py-16 text-center space-y-3">
-                  <div className="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto">
-                    <ShoppingBag className="w-8 h-8" />
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto">
+                    <ShoppingBag className="w-7 h-7 sm:w-8 sm:h-8" />
                   </div>
                   <p className="text-slate-600 font-medium text-sm">قائمة الطلب فارغة حالياً</p>
                   <p className="text-slate-400 text-xs">اختر المنتجات والمستلزمات من الكتالوج لإضافتها هنا.</p>
@@ -206,7 +206,7 @@ export default function OrderDrawer() {
                       className="flex items-center space-x-3 space-x-reverse bg-slate-50 p-3 rounded-xl border border-slate-100 hover:border-slate-200 transition-colors"
                     >
                       {/* Product Thumbnail */}
-                      <div className="relative w-16 h-16 bg-white rounded-lg overflow-hidden shrink-0 border border-slate-200">
+                      <div className="relative w-12 h-12 sm:w-16 sm:h-16 bg-white rounded-lg overflow-hidden shrink-0 border border-slate-200">
                         <Image
                           src={
                             product.images && product.images.length > 0 && product.images[0].url
@@ -231,26 +231,26 @@ export default function OrderDrawer() {
                             <button
                               type="button"
                               onClick={() => updateQuantity(product._id, quantity - 1)}
-                              className="w-6 h-6 flex items-center justify-center text-slate-600 hover:bg-slate-100"
+                              className="w-10 h-10 sm:w-6 sm:h-6 flex items-center justify-center text-slate-600 hover:bg-slate-100"
                               aria-label="إنقاص"
                             >
-                              <Minus className="w-3 h-3" />
+                              <Minus className="w-4 h-4 sm:w-3 sm:w-3" />
                             </button>
-                            <span className="w-7 text-center text-xs font-bold text-slate-800">{quantity}</span>
+                            <span className="w-8 text-center text-xs font-bold text-slate-800">{quantity}</span>
                             <button
                               type="button"
                               onClick={() => updateQuantity(product._id, quantity + 1)}
-                              className="w-6 h-6 flex items-center justify-center text-slate-600 hover:bg-slate-100"
+                              className="w-10 h-10 sm:w-6 sm:h-6 flex items-center justify-center text-slate-600 hover:bg-slate-100"
                               aria-label="زيادة"
                             >
-                              <Plus className="w-3 h-3" />
+                              <Plus className="w-4 h-4 sm:w-3 sm:w-3" />
                             </button>
                           </div>
 
                           <button
                             type="button"
                             onClick={() => removeFromOrder(product._id)}
-                            className="text-red-500 hover:text-red-700 p-1 transition-colors"
+                            className="text-red-500 hover:text-red-700 p-2 sm:p-1 transition-colors"
                             title="حذف المنتج"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -302,7 +302,7 @@ export default function OrderDrawer() {
                 {formErrors.phoneNumber && <p className="text-red-500 text-[11px] mt-1">{formErrors.phoneNumber}</p>}
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">المدينة *</label>
                   <input

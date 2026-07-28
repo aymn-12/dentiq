@@ -332,8 +332,8 @@ function ProductsContent() {
         </div>
       ) : products.length === 0 ? (
         <Card className="py-16 text-center space-y-4 rounded-3xl border border-slate-100">
-          <div className="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto">
-            <PackageX className="w-8 h-8" />
+          <div className="w-14 h-14 sm:w-16 sm:h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto">
+            <PackageX className="w-7 h-7 sm:w-8 sm:h-8" />
           </div>
           <h3 className="text-base font-bold text-slate-900">لم يتم العثور على أي منتجات مطابقة</h3>
           <p className="text-slate-500 text-xs max-w-sm mx-auto">

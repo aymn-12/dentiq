@@ -4,9 +4,9 @@ import { CheckCircle2, Home, ShoppingBag } from 'lucide-react';
 
 export default function OrderSuccessPage() {
   return (
-    <div className="max-w-2xl mx-auto px-4 py-20 text-center space-y-6">
-      <div className="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-inner">
-        <CheckCircle2 className="w-12 h-12" />
+    <div className="max-w-full px-4 sm:max-w-xl md:max-w-2xl mx-auto py-20 text-center space-y-6">
+      <div className="w-16 h-16 sm:w-20 sm:h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-inner">
+        <CheckCircle2 className="w-10 h-10 sm:w-12 sm:h-12" />
       </div>
 
       <div className="space-y-2">

@@ -129,7 +129,7 @@ export default function Navbar() {
             </div>
 
             {/* Left Section: Search & Direct Order Button (Left Side in RTL) */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               {/* Desktop Search Input with Autocomplete Dropdown */}
               <div className="hidden lg:block relative" ref={dropdownRef}>
                 <form onSubmit={handleSearchSubmit} className="group relative">
@@ -146,7 +146,7 @@ export default function Navbar() {
 
                 {/* Search Autocomplete Dropdown */}
                 {showDropdown && (
-                  <div className="absolute top-full right-0 mt-3 w-[360px] bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-2xl shadow-2xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+                  <div className="absolute top-full right-0 mt-3 w-full min-w-[280px] max-w-[360px] sm:w-[360px] bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-2xl shadow-2xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
                     {searchQuery.trim().length >= 2 && (
                       <div className="py-2">
                         <div className="flex items-center justify-between px-4 py-2 border-b border-slate-100 text-xs font-bold text-slate-400">
@@ -211,7 +211,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsSearchOpenMobile(!isSearchOpenMobile)}
-                className="lg:hidden p-2 text-slate-600 hover:text-slate-900 rounded-full hover:bg-slate-100"
+                className="lg:hidden p-3 sm:p-2 text-slate-600 hover:text-slate-900 rounded-full hover:bg-slate-100"
                 aria-label="بحث"
               >
                 <Search className="w-5 h-5" />
@@ -227,7 +227,7 @@ export default function Navbar() {
                 <ShoppingBag className="w-4 h-4 ml-1.5" />
                 <span>الطلب المباشر</span>
                 {totalCount > 0 && (
-                  <span className="mr-1.5 inline-flex items-center justify-center min-w-5 h-5 px-1 text-[11px] font-extrabold bg-white text-sky-800 rounded-full">
+                  <span className="mr-1.5 inline-flex items-center justify-center min-w-6 h-6 sm:min-w-5 sm:h-5 px-1 text-[11px] font-extrabold bg-white text-sky-800 rounded-full">
                     {totalCount}
                   </span>
                 )}
@@ -237,7 +237,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="lg:hidden p-2 text-slate-600 hover:text-slate-900 rounded-full hover:bg-slate-100"
+                className="lg:hidden p-3 sm:p-2 text-slate-600 hover:text-slate-900 rounded-full hover:bg-slate-100"
                 aria-label="القائمة"
               >
                 {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}

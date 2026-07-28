@@ -161,7 +161,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
                 <button
                   key={idx}
                   onClick={() => setActiveImgIndex(idx)}
-                  className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 shrink-0 transition-all ${
+                  className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 shrink-0 transition-all ${
                     activeImgIndex === idx ? 'border-sky-600 ring-2 ring-sky-500/20' : 'border-slate-200 opacity-70 hover:opacity-100'
                   }`}
                 >
@@ -211,19 +211,19 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
                   <button
                     type="button"
                     onClick={() => setSelectedQty((q) => Math.max(1, q - 1))}
-                    className="w-10 h-10 flex items-center justify-center text-slate-700 hover:bg-slate-200"
+                    className="w-12 h-12 sm:w-10 sm:h-10 flex items-center justify-center text-slate-700 hover:bg-slate-200"
                     aria-label="إنقاص"
                   >
-                    <Minus className="w-4 h-4" />
+                    <Minus className="w-5 h-5 sm:w-4 sm:h-4" />
                   </button>
                   <span className="w-12 text-center text-sm font-extrabold text-slate-900">{selectedQty}</span>
                   <button
                     type="button"
                     onClick={() => setSelectedQty((q) => Math.min(product.stock, q + 1))}
-                    className="w-10 h-10 flex items-center justify-center text-slate-700 hover:bg-slate-200"
+                    className="w-12 h-12 sm:w-10 sm:h-10 flex items-center justify-center text-slate-700 hover:bg-slate-200"
                     aria-label="زيادة"
                   >
-                    <Plus className="w-4 h-4" />
+                    <Plus className="w-5 h-5 sm:w-4 sm:w-4" />
                   </button>
                 </div>
               </div>
@@ -271,17 +271,17 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
           )}
 
           {/* Clinical Assurance */}
-          <div className="pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-center text-[11px] text-slate-500 font-medium">
+          <div className="pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-center text-xs sm:text-[11px] text-slate-500 font-medium">
             <div className="flex flex-col items-center space-y-1">
-              <ShieldCheck className="w-5 h-5 text-sky-600" />
+              <ShieldCheck className="w-5 h-5 sm:w-5 sm:h-5 text-sky-600" />
               <span>جودة معتمدة</span>
             </div>
             <div className="flex flex-col items-center space-y-1">
-              <Truck className="w-5 h-5 text-sky-600" />
+              <Truck className="w-5 h-5 sm:w-5 sm:h-5 text-sky-600" />
               <span>توصيل للعيادة</span>
             </div>
             <div className="flex flex-col items-center space-y-1">
-              <Award className="w-5 h-5 text-sky-600" />
+              <Award className="w-5 h-5 sm:w-5 sm:h-5 text-sky-600" />
               <span>ضمان الأصالة</span>
             </div>
           </div>

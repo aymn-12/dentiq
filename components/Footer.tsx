@@ -44,8 +44,8 @@ export default function Footer() {
   return (
     <footer className="relative border-t border-slate-200/80 bg-white/80 backdrop-blur-sm mt-auto overflow-hidden text-slate-700">
       {/* Ambient Gradient Glows */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-sky-500/5 blur-[120px] rounded-full pointer-events-none -mr-48 -mt-24" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-sky-600/5 blur-[100px] rounded-full pointer-events-none -ml-32 -mb-24" />
+      <div className="hidden sm:block absolute top-0 right-0 w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] md:w-[500px] md:h-[500px] bg-sky-500/5 blur-[120px] rounded-full pointer-events-none -mr-48 -mt-24" />
+      <div className="hidden sm:block absolute bottom-0 left-0 w-[250px] h-[250px] sm:w-[350px] sm:h-[350px] md:w-[400px] md:h-[400px] bg-sky-600/5 blur-[100px] rounded-full pointer-events-none -ml-32 -mb-24" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10 space-y-12">
         {/* Top 4-Grid Columns */}
