@@ -148,6 +148,26 @@ export default function OrderDrawer() {
           </button>
         </div>
 
+        {/* Step Progress Indicator */}
+        {step !== 'success' && (
+          <div className="step-indicator">
+            {/* Step 1 */}
+            <div className="step-dot">
+              <div className={`step-dot-circle ${step === 'cart' ? 'active' : 'completed'}`}>
+                {step === 'cart' ? '1' : '✓'}
+              </div>
+              <span className={`step-label ${step === 'cart' ? 'active' : 'completed'}`}>سلة الطلب</span>
+            </div>
+            {/* Connector */}
+            <div className={`step-connector ${step === 'form' ? 'completed' : ''}`} />
+            {/* Step 2 */}
+            <div className="step-dot">
+              <div className={`step-dot-circle ${step === 'form' ? 'active' : 'idle'}`}>2</div>
+              <span className={`step-label ${step === 'form' ? 'active' : ''}`}>بيانات التوصيل</span>
+            </div>
+          </div>
+        )}
+
         {/* Error Alert */}
         {errorMessage && (
           <div className="mx-4 mt-4 p-3 bg-red-50 border border-red-200 rounded-xl flex items-start space-x-2 space-x-reverse text-red-700 text-xs">

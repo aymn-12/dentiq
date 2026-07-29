@@ -155,6 +155,16 @@ export default function Footer() {
         <div className="pt-8 border-t border-slate-200/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} دينتيك DENTIQ. جميع الحقوق محفوظة لمتجر المستلزمات الطبية.</p>
 
+          <div className="flex items-center gap-4 text-xs text-slate-500">
+            <Link href="/privacy" className="hover:text-sky-600 transition-colors">
+              سياسة الخصوصية
+            </Link>
+            <span>•</span>
+            <Link href="/dmca" className="hover:text-sky-600 transition-colors">
+              حقوق الملكية (DMCA)
+            </Link>
+          </div>
+
           {showScroll && (
             <button
               onClick={scrollToTop}

@@ -5,6 +5,7 @@ import { OrderProvider } from "../context/OrderContext";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import OrderDrawer from "../components/OrderDrawer";
+import { ToastProvider } from "../components/ui/toast";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -38,12 +39,14 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" className={`${cairo.variable} ${tajawal.variable}`}>
       <body className="font-sans bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col selection:bg-sky-500 selection:text-white">
-        <OrderProvider>
-          <Navbar />
-          <main className="flex-grow">{children}</main>
-          <Footer />
-          <OrderDrawer />
-        </OrderProvider>
+        <ToastProvider>
+          <OrderProvider>
+            <Navbar />
+            <main className="flex-grow page-enter">{children}</main>
+            <Footer />
+            <OrderDrawer />
+          </OrderProvider>
+        </ToastProvider>
       </body>
     </html>
   );

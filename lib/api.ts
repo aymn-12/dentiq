@@ -9,6 +9,23 @@ import {
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 
+/** Fetch with a timeout — prevents indefinite blocking on slow backend */
+async function fetchWithTimeout(url: string, options: RequestInit & { next?: any } = {}, timeoutMs = 45000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { ...options, signal: controller.signal });
+    return res;
+  } catch (err: any) {
+    if (err.name === 'AbortError') {
+      throw new Error('انتهت مهلة الاتصال بالخادم. يرجى المحاولة مرة أخرى.');
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /**
  * Fetch products from GET /api/products
  */
@@ -26,11 +43,9 @@ export async function fetchProducts(params: ProductQueryParams = {}): Promise<Pr
   if (params.limit) query.set('limit', params.limit.toString());
 
   const url = `${BASE_URL}/products?${query.toString()}`;
-  const res = await fetch(url, {
+  const res = await fetchWithTimeout(url, {
     method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-    },
+    headers: { 'Content-Type': 'application/json' },
     next: { revalidate: 60 },
   });
 
@@ -46,11 +61,9 @@ export async function fetchProducts(params: ProductQueryParams = {}): Promise<Pr
  * Fetch single product detail from GET /api/products/:id
  */
 export async function fetchProductById(id: string): Promise<Product> {
-  const res = await fetch(`${BASE_URL}/products/${id}`, {
+  const res = await fetchWithTimeout(`${BASE_URL}/products/${id}`, {
     method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-    },
+    headers: { 'Content-Type': 'application/json' },
     next: { revalidate: 60 },
   });
 
@@ -66,11 +79,9 @@ export async function fetchProductById(id: string): Promise<Product> {
  * Fetch categories from GET /api/categories
  */
 export async function fetchCategories(): Promise<Category[]> {
-  const res = await fetch(`${BASE_URL}/categories`, {
+  const res = await fetchWithTimeout(`${BASE_URL}/categories`, {
     method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-    },
+    headers: { 'Content-Type': 'application/json' },
     next: { revalidate: 300 },
   });
 

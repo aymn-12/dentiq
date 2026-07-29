@@ -94,30 +94,29 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="sticky top-2 z-40 w-full py-3 pointer-events-none">
+    <nav className="sticky top-3 z-40 w-full py-2 sm:py-4 pointer-events-none transition-all duration-300">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 pointer-events-auto">
-        {/* Gradient Border Wrapper */}
-        <div className="relative rounded-full p-[1px] bg-gradient-to-b from-sky-500/20 via-sky-300/10 to-transparent shadow-[0_8px_32px_rgba(2,132,199,0.12)]">
-          <div className="relative flex h-14 items-center justify-between px-5 rounded-full bg-white/90 backdrop-blur-2xl border border-slate-100">
-            {/* Brand Logo (Right Side in RTL) */}
-            <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="h-9 w-9 rounded-full bg-gradient-to-br from-sky-600 to-sky-800 flex items-center justify-center text-white shadow-md shadow-sky-600/20 group-hover:scale-105 transition-all duration-300">
-                <Stethoscope className="h-5 w-5" />
+        {/* Gradient Border Wrapper - Bookora Style */}
+        <div className="relative rounded-full p-[1px] bg-gradient-to-b from-sky-500/20 via-sky-300/10 to-transparent shadow-[0_8px_32px_rgba(2,132,199,0.1)]">
+          <div className="flex h-14 items-center justify-between px-4 sm:px-5 rounded-full bg-white/90 backdrop-blur-3xl border border-slate-100">
+            
+            {/* Logo (RTL Right side) - Bookora Style */}
+            <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+              <div className="h-8 w-8 rounded-full bg-gradient-to-br from-sky-600 to-sky-800 flex items-center justify-center text-white shadow-lg shadow-sky-600/20 group-hover:scale-105 transition-all duration-300">
+                <Stethoscope className="h-4 w-4 text-white" />
               </div>
-              <div className="flex flex-col">
-                <span className="text-lg font-bold bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-700 group-hover:from-sky-600 group-hover:to-sky-800 transition-all duration-300">
-                  دينتيك <span className="font-mono text-xs font-semibold text-sky-600">DENTIQ</span>
-                </span>
-              </div>
+              <span className="text-lg font-bold text-slate-900 group-hover:text-sky-600 transition-colors">
+                دينتيك
+              </span>
             </Link>
 
-            {/* Centered Desktop Nav Links (Exact Center of Navbar) */}
-            <div className="hidden lg:flex items-center gap-1.5 absolute left-1/2 -translate-x-1/2">
+            {/* Desktop Nav Links (Hidden on Mobile) */}
+            <div className="hidden lg:flex items-center gap-1.5">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`flex items-center px-5 py-2 rounded-full text-xs font-bold transition-all duration-300 ${
+                  className={`flex items-center px-4 py-2 rounded-full text-xs font-bold transition-all duration-300 ${
                     isActive(link.href)
                       ? 'bg-sky-50 text-sky-700 shadow-inner border border-sky-100'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
@@ -128,9 +127,10 @@ export default function Navbar() {
               ))}
             </div>
 
-            {/* Left Section: Search & Direct Order Button (Left Side in RTL) */}
-            <div className="flex items-center gap-2 sm:gap-3">
-              {/* Desktop Search Input with Autocomplete Dropdown */}
+            {/* Action Buttons Section (RTL Left side) */}
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+              
+              {/* Desktop Search Bar */}
               <div className="hidden lg:block relative" ref={dropdownRef}>
                 <form onSubmit={handleSearchSubmit} className="group relative">
                   <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 group-focus-within:text-sky-600 transition-colors" />
@@ -146,7 +146,7 @@ export default function Navbar() {
 
                 {/* Search Autocomplete Dropdown */}
                 {showDropdown && (
-                  <div className="absolute top-full right-0 mt-3 w-full min-w-[280px] max-w-[360px] sm:w-[360px] bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-2xl shadow-2xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+                  <div className="absolute top-full right-0 mt-3 w-[360px] bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-2xl shadow-2xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
                     {searchQuery.trim().length >= 2 && (
                       <div className="py-2">
                         <div className="flex items-center justify-between px-4 py-2 border-b border-slate-100 text-xs font-bold text-slate-400">
@@ -207,37 +207,35 @@ export default function Navbar() {
                 )}
               </div>
 
-              {/* Mobile Search Toggle Button */}
+              {/* Mobile Search Toggle Icon Button - Bookora Style */}
               <button
                 type="button"
                 onClick={() => setIsSearchOpenMobile(!isSearchOpenMobile)}
-                className="lg:hidden p-3 sm:p-2 text-slate-600 hover:text-slate-900 rounded-full hover:bg-slate-100"
+                className="lg:hidden p-2 text-slate-600 hover:text-slate-900 rounded-full hover:bg-slate-100 transition-colors"
                 aria-label="بحث"
               >
                 <Search className="w-5 h-5" />
               </button>
 
-              {/* Direct Order Button */}
-              <Button
+              {/* Direct Order Button - Bookora Avatar Badge Style on Mobile */}
+              <button
                 onClick={openDrawer}
-                variant="clinical"
-                size="sm"
-                className="rounded-full px-4 text-xs font-bold hover:scale-105 transition-all shadow-md shadow-sky-600/20"
+                className="relative h-9 px-3 sm:px-4 rounded-full bg-gradient-to-r from-sky-600 to-sky-800 text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-sky-600/20 hover:scale-105 transition-all"
               >
-                <ShoppingBag className="w-4 h-4 ml-1.5" />
-                <span>الطلب المباشر</span>
+                <ShoppingBag className="w-4 h-4" />
+                <span className="hidden sm:inline">الطلب المباشر</span>
                 {totalCount > 0 && (
-                  <span className="mr-1.5 inline-flex items-center justify-center min-w-6 h-6 sm:min-w-5 sm:h-5 px-1 text-[11px] font-extrabold bg-white text-sky-800 rounded-full">
+                  <span className="inline-flex items-center justify-center h-4 min-w-4 px-1 text-[10px] font-black bg-white text-sky-800 rounded-full">
                     {totalCount}
                   </span>
                 )}
-              </Button>
+              </button>
 
-              {/* Mobile Menu Toggle Button */}
+              {/* Mobile Menu Toggle Button - Bookora Style */}
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="lg:hidden p-3 sm:p-2 text-slate-600 hover:text-slate-900 rounded-full hover:bg-slate-100"
+                className="lg:hidden p-2 text-slate-600 hover:text-slate-900 rounded-full hover:bg-slate-100 transition-colors"
                 aria-label="القائمة"
               >
                 {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -246,11 +244,11 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Search Input Overlay */}
+        {/* Mobile Search Input Overlay - Bookora Style */}
         {isSearchOpenMobile && (
           <div
             ref={mobileSearchRef}
-            className="lg:hidden absolute top-16 left-0 right-0 bg-white/95 backdrop-blur-xl border border-slate-200 p-3 rounded-2xl shadow-xl z-50 animate-in slide-in-from-top-2 duration-200"
+            className="lg:hidden absolute top-20 left-4 right-4 bg-white/95 backdrop-blur-xl border border-slate-200 p-3 rounded-2xl shadow-2xl z-50 animate-in slide-in-from-top-2 duration-200"
           >
             <form onSubmit={handleSearchSubmit} className="relative">
               <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
@@ -260,36 +258,36 @@ export default function Navbar() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 autoFocus
-                className="w-full h-10 pr-10 pl-4 bg-slate-50 border border-slate-200 focus:border-sky-500 rounded-xl text-xs"
+                className="w-full h-11 pr-10 pl-4 bg-slate-50 border border-slate-200 focus:border-sky-500 rounded-xl text-xs outline-none"
               />
             </form>
           </div>
         )}
 
-        {/* Mobile Side Menu */}
+        {/* Mobile Side Menu Sheet - Bookora Style */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden absolute top-16 right-4 left-4 bg-white/95 backdrop-blur-2xl border border-slate-200 rounded-3xl p-5 shadow-2xl z-50 space-y-3 animate-in fade-in slide-in-from-top-2 duration-200">
+          <div className="lg:hidden absolute top-20 right-4 left-4 bg-white/95 backdrop-blur-2xl border border-slate-200 rounded-3xl p-5 shadow-2xl z-50 space-y-4 animate-in fade-in slide-in-from-top-2 duration-200">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <div className="flex items-center gap-2">
-                <div className="h-8 w-8 rounded-full bg-sky-600 flex items-center justify-center text-white font-bold">
+              <div className="flex items-center gap-2.5">
+                <div className="h-8 w-8 rounded-full bg-gradient-to-br from-sky-600 to-sky-800 flex items-center justify-center text-white font-bold shadow-md shadow-sky-600/20">
                   <Stethoscope className="w-4 h-4" />
                 </div>
-                <span className="font-bold text-slate-900 text-sm">قائمة دينتيك</span>
+                <span className="font-extrabold text-slate-900 text-base">قائمة دينتيك</span>
               </div>
-              <button onClick={() => setIsMobileMenuOpen(false)} className="text-slate-400">
+              <button onClick={() => setIsMobileMenuOpen(false)} className="p-1 text-slate-400 hover:text-slate-700">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="space-y-1 py-2">
+            <div className="space-y-1 py-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold transition-colors ${
                     isActive(link.href)
-                      ? 'bg-sky-50 text-sky-700 font-extrabold'
+                      ? 'bg-sky-50 text-sky-700 font-extrabold border border-sky-100'
                       : 'text-slate-700 hover:bg-slate-100'
                   }`}
                 >
@@ -308,7 +306,7 @@ export default function Navbar() {
                 variant="clinical"
                 className="w-full text-xs py-3 font-bold rounded-xl"
               >
-                <ShoppingBag className="w-4 h-4 ml-2" /> قائمة الطلب المباشر ({totalCount})
+                <ShoppingBag className="w-4 h-4 ml-2" /> سلة الطلب المباشر ({totalCount})
               </Button>
             </div>
           </div>
