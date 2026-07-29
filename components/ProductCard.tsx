@@ -36,7 +36,7 @@ export default function ProductCard({ product, categoryName, priority = false }:
   // Extract image URL accurately whether product.images is string[] or object[]
   const getImageUrl = () => {
     if (imgError || !product.images || product.images.length === 0) return null;
-    const imgObj = product.images[0];
+    const imgObj: any = product.images[0];
     if (typeof imgObj === 'string' && imgObj.trim()) return imgObj.trim();
     if (typeof imgObj === 'object' && imgObj !== null && imgObj.url && imgObj.url.trim()) return imgObj.url.trim();
     return null;
