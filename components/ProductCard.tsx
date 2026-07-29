@@ -33,10 +33,17 @@ export default function ProductCard({ product, categoryName, priority = false }:
 
   const existingInOrder = items.find((i) => i.product._id === product._id);
 
-  const primaryImage =
-    product.images && product.images.length > 0 && product.images[0].url && !imgError
-      ? product.images[0].url
-      : '/photo_2026-07-28_02-11-17.jpg';
+  // Extract image URL accurately whether product.images is string[] or object[]
+  const getImageUrl = () => {
+    if (imgError || !product.images || product.images.length === 0) return null;
+    const imgObj = product.images[0];
+    if (typeof imgObj === 'string' && imgObj.trim()) return imgObj.trim();
+    if (typeof imgObj === 'object' && imgObj !== null && imgObj.url && imgObj.url.trim()) return imgObj.url.trim();
+    return null;
+  };
+
+  const primaryImage = getImageUrl();
+
 
   const isAvailable = product.stock > 0 && product.isActive !== false;
 
@@ -65,15 +72,27 @@ export default function ProductCard({ product, categoryName, priority = false }:
     <div className="group relative rounded-2xl overflow-hidden border border-slate-200/80 bg-white card-hover flex flex-col justify-between">
       {/* Top Image Container */}
       <div className="relative aspect-4/3 w-full bg-slate-50 overflow-hidden card-image-zoom">
-        <Image
-          src={primaryImage}
-          alt={product.name}
-          fill
-          priority={priority}
-          sizes="(max-width: 639px) 100vw, (max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw"
-          onError={() => setImgError(true)}
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.07]"
-        />
+        {primaryImage ? (
+          <Image
+            src={primaryImage}
+            alt={product.name}
+            fill
+            unoptimized
+            priority={priority}
+            sizes="(max-width: 639px) 100vw, (max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw"
+            onError={() => setImgError(true)}
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.07]"
+          />
+        ) : (
+          <Image
+            src="/photo_2026-07-28_02-11-17.jpg"
+            alt={product.name}
+            fill
+            priority={priority}
+            sizes="(max-width: 639px) 100vw, (max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.07]"
+          />
+        )}
 
         {/* Gradient overlay on hover */}
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
@@ -91,7 +110,6 @@ export default function ProductCard({ product, categoryName, priority = false }:
         <div className="absolute top-2.5 left-2.5 z-10">
           {isAvailable ? (
             <span className="px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-50/95 text-emerald-700 backdrop-blur-sm border border-emerald-200 flex items-center gap-1 shadow-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse-subtle" />
               متوفر
             </span>
           ) : (

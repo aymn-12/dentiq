@@ -57,14 +57,17 @@ export function OrderProvider({ children }: { children: ReactNode }) {
       const existingIndex = prevItems.findIndex((i) => i.product._id === product._id);
       if (existingIndex > -1) {
         const updated = [...prevItems];
-        const newQty = Math.min(product.stock, updated[existingIndex].quantity + quantity);
+        const validStock = typeof product.stock === 'number' && product.stock > 0 ? product.stock : 9999;
+        const newQty = Math.min(validStock, updated[existingIndex].quantity + quantity);
         updated[existingIndex] = {
           ...updated[existingIndex],
           quantity: newQty,
         };
         return updated;
       }
-      return [...prevItems, { product, quantity: Math.min(product.stock, quantity) }];
+      const validStock = typeof product.stock === 'number' && product.stock > 0 ? product.stock : 9999;
+      return [...prevItems, { product, quantity: Math.min(validStock, quantity) }];
+
     });
   };
 

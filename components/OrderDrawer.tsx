@@ -38,7 +38,27 @@ export default function OrderDrawer() {
 
   const [formErrors, setFormErrors] = useState<Partial<Record<keyof CustomerInfo, string>>>({});
 
+  // Close drawer on Escape key press and disable body scrolling
+  React.useEffect(() => {
+    if (!isDrawerOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        closeDrawer();
+      }
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = 'unset';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isDrawerOpen, closeDrawer]);
+
   if (!isDrawerOpen) return null;
+
 
   const validateForm = (): boolean => {
     const errors: Partial<Record<keyof CustomerInfo, string>> = {};

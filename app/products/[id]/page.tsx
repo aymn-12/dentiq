@@ -94,8 +94,17 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
     );
   }
 
-  const images = product.images && product.images.length > 0 ? product.images : [{ url: '/photo_2026-07-28_02-11-17.jpg' }];
-  const mainImage = !imgError && images[activeImgIndex]?.url ? images[activeImgIndex].url : '/photo_2026-07-28_02-11-17.jpg';
+  const getImageUrl = (imgObj: any) => {
+    if (!imgObj) return null;
+    if (typeof imgObj === 'string' && imgObj.trim()) return imgObj.trim();
+    if (typeof imgObj === 'object' && imgObj.url && imgObj.url.trim()) return imgObj.url.trim();
+    return null;
+  };
+
+  const images = product.images && product.images.length > 0 ? product.images : ['/photo_2026-07-28_02-11-17.jpg'];
+  const currentImgUrl = getImageUrl(images[activeImgIndex]);
+  const mainImage = !imgError && currentImgUrl ? currentImgUrl : '/photo_2026-07-28_02-11-17.jpg';
+
   const isAvailable = product.stock > 0 && product.isActive !== false;
   const existingInOrder = items.find((i) => i.product._id === product._id);
 
@@ -136,6 +145,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
               src={mainImage}
               alt={product.name}
               fill
+              unoptimized
               sizes="(max-width: 768px) 100vw, 50vw"
               onError={() => setImgError(true)}
               className="object-cover"
@@ -157,17 +167,23 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
           {/* Thumbnails if multiple */}
           {images.length > 1 && (
             <div className="flex items-center space-x-3 space-x-reverse overflow-x-auto pb-2">
-              {images.map((img, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setActiveImgIndex(idx)}
-                  className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 shrink-0 transition-all ${
-                    activeImgIndex === idx ? 'border-sky-600 ring-2 ring-sky-500/20' : 'border-slate-200 opacity-70 hover:opacity-100'
-                  }`}
-                >
-                  <Image src={img.url || '/photo_2026-07-28_02-11-17.jpg'} alt="" fill className="object-cover" />
-                </button>
-              ))}
+              {images.map((img, idx) => {
+                const thumbUrl = getImageUrl(img) || '/photo_2026-07-28_02-11-17.jpg';
+                return (
+                  <button
+                    key={idx}
+                    onClick={() => {
+                      setActiveImgIndex(idx);
+                      setImgError(false);
+                    }}
+                    className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 shrink-0 transition-all ${
+                      activeImgIndex === idx ? 'border-sky-600 ring-2 ring-sky-500/20' : 'border-slate-200 opacity-70 hover:opacity-100'
+                    }`}
+                  >
+                    <Image src={thumbUrl} alt="" fill unoptimized className="object-cover" />
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>

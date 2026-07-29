@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   Stethoscope,
   ShieldCheck,
@@ -20,12 +21,13 @@ import { fetchCategories } from '../lib/api';
 import { Category } from '../types';
 
 export default function Footer() {
+  const pathname = usePathname();
   const [showScroll, setShowScroll] = useState(false);
   const [categories, setCategories] = useState<Category[]>([]);
 
   useEffect(() => {
     const checkScroll = () => {
-      setShowScroll(window.pageYOffset > 300);
+      setShowScroll(window.pageYOffset > 400);
     };
     window.addEventListener('scroll', checkScroll);
     return () => window.removeEventListener('scroll', checkScroll);
@@ -33,149 +35,186 @@ export default function Footer() {
 
   useEffect(() => {
     fetchCategories()
-      .then((data) => setCategories(data.slice(0, 5)))
+      .then((data) => setCategories(data.slice(0, 4)))
       .catch(() => {});
   }, []);
+
+  // Smart Footer Logic: Show footer ONLY on the home page
+  if (pathname !== '/') {
+    return null;
+  }
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="relative border-t border-slate-200/80 bg-white/80 backdrop-blur-sm mt-auto overflow-hidden text-slate-700">
-      {/* Ambient Gradient Glows */}
-      <div className="hidden sm:block absolute top-0 right-0 w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] md:w-[500px] md:h-[500px] bg-sky-500/5 blur-[120px] rounded-full pointer-events-none -mr-48 -mt-24" />
-      <div className="hidden sm:block absolute bottom-0 left-0 w-[250px] h-[250px] sm:w-[350px] sm:h-[350px] md:w-[400px] md:h-[400px] bg-sky-600/5 blur-[100px] rounded-full pointer-events-none -ml-32 -mb-24" />
+    <footer className="relative border-t border-slate-200/80 bg-slate-50/50 backdrop-blur-sm mt-auto overflow-hidden text-slate-700">
+      {/* Ambient Gradient Glows (Bookora Style) */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-sky-500/5 blur-[120px] rounded-full pointer-events-none -mr-48 -mt-24" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-sky-600/5 blur-[100px] rounded-full pointer-events-none -ml-32 -mb-24" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10 space-y-12">
-        {/* Top 4-Grid Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
-          {/* Col 1: Brand & Contact Info */}
-          <div className="space-y-4">
-            <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-sky-600 to-sky-800 flex items-center justify-center text-white shadow-lg shadow-sky-600/20 group-hover:scale-105 transition-all duration-300">
-                <Stethoscope className="h-5 w-5" />
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 py-10 sm:py-16 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 md:gap-12">
+          {/* Brand & Social */}
+          <div className="space-y-6">
+            <Link href="/" className="flex items-center gap-2.5 group w-fit">
+              <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-sky-500 to-sky-700 flex items-center justify-center shadow-lg shadow-sky-600/20 group-hover:shadow-sky-500/40 transition-all duration-300 group-hover:rotate-6">
+                <Stethoscope className="h-5 w-5 text-white" />
               </div>
-              <span className="text-2xl font-black text-slate-900">
-                دينتيك <span className="font-mono text-base font-bold text-sky-600">DENTIQ</span>
-              </span>
+              <span className="text-2xl font-black text-sky-950">دينتيك</span>
             </Link>
-            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
-              المنصة الطبية المتخصصة لتوفير أدوات ومعدات ومستلزمات طب الأسنان للعيادات والمراكز التخصصية بطلب مباشر وسريع.
+            <p className="text-sm font-bold text-slate-700 leading-relaxed">
+              المنصة الطبية المتخصصة لتوفير <span className="text-sky-600">أدوات ومعدات ومستلزمات طب الأسنان</span> للعيادات والمراكز التخصصية بطلب مباشر وسريع.
             </p>
-            <div className="space-y-2 text-xs font-semibold text-slate-600 pt-1">
-              <div className="flex items-center gap-2">
-                <PhoneCall className="w-3.5 h-3.5 text-sky-600" />
-                <span>0780 000 0000</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-sky-600" />
-                <span>info@dentiq.com</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <MapPin className="w-3.5 h-3.5 text-sky-600" />
-                <span>توصيل مباشر لكافة العيادات والمحافظات</span>
+
+            <div className="flex items-center gap-4">
+              <a
+                href="tel:07800000000"
+                className="h-9 w-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 hover:text-sky-600 hover:border-sky-200 hover:bg-sky-50 transition-all duration-300 hover:-translate-y-1"
+                aria-label="Phone"
+              >
+                <PhoneCall size={16} />
+              </a>
+              <a
+                href="mailto:info@dentiq.com"
+                className="h-9 w-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 hover:text-sky-600 hover:border-sky-200 hover:bg-sky-50 transition-all duration-300 hover:-translate-y-1"
+                aria-label="Email"
+              >
+                <Mail size={16} />
+              </a>
+              <div
+                className="h-9 w-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 hover:text-sky-600 hover:border-sky-200 hover:bg-sky-50 transition-all duration-300 hover:-translate-y-1"
+                aria-label="Location"
+              >
+                <MapPin size={16} />
               </div>
             </div>
           </div>
 
-          {/* Col 2: Popular Categories */}
-          <div className="space-y-4">
+          {/* Categorized Links */}
+          <div className="space-y-6">
             <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
               <Star className="h-4 w-4 text-sky-600" />
               التصنيفات الشائعة
             </h3>
-            <div className="space-y-2.5">
+            <div className="grid grid-cols-1 gap-3">
               {categories.length > 0 ? (
                 categories.map((cat) => (
                   <Link
                     key={cat._id}
                     href={`/products?category=${cat._id}`}
-                    className="text-xs sm:text-sm text-slate-600 hover:text-sky-600 flex items-center gap-2 transition-all duration-200 group/link"
+                    className="text-sm font-bold text-slate-600 hover:text-sky-600 flex items-center transition-all duration-200"
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-sky-400 group-hover/link:w-3 group-hover/link:bg-sky-600 transition-all duration-300" />
                     {cat.name}
                   </Link>
                 ))
               ) : (
-                <div className="space-y-2">
+                <div className="space-y-3">
                   {[1, 2, 3, 4].map((i) => (
-                    <div key={i} className="h-4 w-28 bg-slate-100 animate-pulse rounded" />
+                    <div key={i} className="h-4 w-24 bg-slate-200 animate-pulse rounded" />
                   ))}
                 </div>
               )}
             </div>
           </div>
 
-          {/* Col 3: Quick Links */}
-          <div className="space-y-4">
+          {/* Quick Support */}
+          <div className="space-y-6">
             <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
               <MessageSquare className="h-4 w-4 text-sky-600" />
               روابط سريعة
             </h3>
-            <div className="flex flex-col gap-2.5 text-xs sm:text-sm">
-              <Link href="/" className="text-slate-600 hover:text-sky-600 transition-colors">
+            <div className="flex flex-col gap-3">
+              <Link href="/" className="text-sm font-bold text-slate-600 hover:text-sky-700 transition-colors">
                 الرئيسية
               </Link>
-              <Link href="/products" className="text-slate-600 hover:text-sky-600 transition-colors">
-                كتالوج المنتجات الكامل
+              <Link href="/products" className="text-sm font-bold text-slate-600 hover:text-sky-700 transition-colors">
+                كتالوج المنتجات
               </Link>
-              <Link href="/products?inStock=true" className="text-slate-600 hover:text-sky-600 transition-colors">
-                المنتجات المتوفرة تسليم فورياً
+              <Link href="/products?inStock=true" className="text-sm font-bold text-sky-600 hover:text-sky-800 transition-colors">
+                المتوفر فورياً
               </Link>
-              <Link href="/products?sort=createdAt" className="text-slate-600 hover:text-sky-600 transition-colors">
-                أحدث التجهيزات الواصلة
-              </Link>
-              <div className="flex items-center gap-2 text-xs text-slate-400 pt-2">
-                <Globe className="h-3.5 w-3.5 text-sky-600" />
-                <span>تجهيز معتمد لعيادات الأسنان</span>
+              <div className="flex items-center gap-2 text-sm text-slate-400 pt-2">
+                <Globe className="h-3.5 w-3.5" />
+                <span>متاح في جميع المحافظات</span>
               </div>
             </div>
           </div>
 
-          {/* Col 4: Clinical Vision Card (Bookora Style) */}
-          <div className="space-y-4">
-            <h3 className="text-sm font-bold text-slate-900">رؤية الخدمة الطبية</h3>
-            <div className="relative p-5 rounded-2xl bg-gradient-to-br from-sky-50 to-sky-100/60 border border-sky-200/80 shadow-xs space-y-3">
-              <div className="flex items-center space-x-2 space-x-reverse text-sky-800 font-bold text-xs">
-                <ShieldCheck className="w-4 h-4 text-sky-600 shrink-0" />
-                <span>التزام أخصائي 100%</span>
-              </div>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                نسعى لتوفير أجود التجهيزات الطبية لطب الأسنان مع تسهيل عملية الطلب المباشر بدون تعقيدات حسابات.
-              </p>
-              <div className="pt-1 flex items-center text-[11px] text-sky-700 font-bold">
-                <Award className="w-3.5 h-3.5 ml-1" /> جودة وضمان أصالة للمستلزمات
+          {/* Clinical Vision (Bookora Developer Word clone) */}
+          <div className="space-y-6">
+            <div className="flex flex-col h-full">
+              <h3 className="text-sm font-bold text-slate-900 mb-6">رؤية الخدمة الطبية</h3>
+
+              <div className="space-y-4">
+                <div className="relative p-6 rounded-[2rem] bg-gradient-to-br from-sky-600/5 to-sky-800/10 border border-slate-200/50 overflow-hidden group shadow-xl shadow-sky-600/5">
+                  <div className="absolute -right-4 -top-4 opacity-[0.05] group-hover:opacity-[0.1] transition-opacity duration-700 rotate-12 scale-125">
+                    <ShieldCheck className="h-24 w-24 text-sky-600" />
+                  </div>
+
+                  <div className="absolute top-0 left-0 p-4 opacity-[0.05]">
+                    <MessageSquare className="h-4 w-4" />
+                  </div>
+
+                  <p className="text-[14px] text-slate-700 leading-relaxed italic relative z-10 font-medium">
+                    "نسعى لتوفير أجود التجهيزات الطبية لطب الأسنان، مع تسهيل عملية الطلب المباشر لضمان راحة وكفاءة العيادات."
+                  </p>
+
+                  <div className="mt-6 flex items-center justify-between relative z-10">
+                    <div className="flex items-center gap-3">
+                      <div className="flex flex-col">
+                        <span className="text-[12px] font-black text-sky-800 uppercase tracking-widest leading-none">
+                          DENTIQ
+                        </span>
+                        <span className="text-[9px] text-slate-500 font-bold mt-1 uppercase">Medical Vision</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-white/50 border border-slate-200">
+                      <Award className="h-3 w-3 text-sky-500" />
+                      <span className="text-[10px] text-slate-500 font-bold tracking-tight">100% Quality</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Bottom Rights & Scroll to top */}
-        <div className="pt-8 border-t border-slate-200/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} دينتيك DENTIQ. جميع الحقوق محفوظة لمتجر المستلزمات الطبية.</p>
-
-          <div className="flex items-center gap-4 text-xs text-slate-500">
-            <Link href="/privacy" className="hover:text-sky-600 transition-colors">
-              سياسة الخصوصية
-            </Link>
-            <span>•</span>
-            <Link href="/dmca" className="hover:text-sky-600 transition-colors">
-              حقوق الملكية (DMCA)
-            </Link>
-          </div>
-
-          {showScroll && (
-            <button
-              onClick={scrollToTop}
-              className="p-2.5 rounded-full bg-sky-600 text-white shadow-md shadow-sky-600/20 hover:bg-sky-700 active:scale-95 transition-all"
-              aria-label="الرجوع للأعلى"
-            >
-              <ArrowUp className="w-4 h-4" />
-            </button>
-          )}
         </div>
       </div>
+
+      {/* Bottom Bar */}
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 relative z-10">
+        <div className="mt-8 sm:mt-16 pt-6 sm:pt-8 border-t border-slate-200/60 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 pb-8">
+          <div className="flex flex-col md:flex-row items-center gap-2 md:gap-6">
+            <div className="flex flex-col gap-1 text-center md:text-start">
+              <p className="text-xs font-bold text-slate-600">
+                © {new Date().getFullYear()} <span className="text-sky-700">دينتيك</span>. جميع الحقوق محفوظة.
+              </p>
+              <div className="flex items-center justify-center md:justify-start gap-3 text-[11px] font-bold text-slate-500 mt-1.5">
+                <Link href="/privacy" className="hover:text-sky-600 transition-colors">
+                  سياسة الخصوصية
+                </Link>
+                <span className="text-slate-300">•</span>
+                <Link href="/dmca" className="hover:text-sky-600 transition-colors">
+                  حقوق الملكية (DMCA)
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Scroll to Top Fixed Button */}
+      <button
+        onClick={scrollToTop}
+        className={`fixed bottom-8 left-8 p-3 rounded-2xl bg-sky-600 text-white shadow-2xl shadow-sky-600/40 transition-all duration-500 z-[100] backdrop-blur-md border border-sky-500/20 hover:scale-110 active:scale-95 ${
+          showScroll ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0 pointer-events-none'
+        }`}
+        aria-label="Back to top"
+      >
+        <ArrowUp className="h-6 w-6" />
+      </button>
     </footer>
   );
 }
+
