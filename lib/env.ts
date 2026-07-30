@@ -37,7 +37,7 @@ const envSchema = {
 } as const;
 
 export interface EnvConfig {
-  NEXT_PUBLIC_API_URL: string;
+  NEXT_PUBLIC_API_URL?: string;
   NODE_ENV: 'development' | 'production' | 'test';
   NEXT_PUBLIC_ENABLE_ANALYTICS: boolean;
   NEXT_PUBLIC_ENABLE_ERROR_MONITORING: boolean;
@@ -49,8 +49,7 @@ function parseBoolean(value: string | undefined): boolean {
 
 /**
  * Validate and return environment configuration
- * Throws error in development if required variables are missing
- * Returns defaults for optional variables in production
+ * Returns safe defaults and only logs warnings in development
  */
 export function getEnvConfig(): EnvConfig {
   const errors: string[] = [];
@@ -75,7 +74,9 @@ export function getEnvConfig(): EnvConfig {
 
     // Validate the value
     if (schema.validate && !schema.validate(actualValue)) {
-      errors.push(`Invalid value for ${key}: "${actualValue}" - ${schema.description}`);
+      if (process.env.NODE_ENV === 'development') {
+        console.warn(`Invalid value for ${key}: "${actualValue}" - ${schema.description}`);
+      }
       continue;
     }
 
@@ -87,22 +88,20 @@ export function getEnvConfig(): EnvConfig {
     }
   }
 
-  // In development, throw errors immediately
-  if (errors.length > 0 && process.env.NODE_ENV === 'development') {
-    throw new Error(
-      `Environment configuration errors:\n${errors.map(e => `  - ${e}`).join('\n')}\n\n` +
-      `Please check your .env file or .env.example for reference.`
-    );
-  }
-
-  // In production, log warnings but continue
-  if (errors.length > 0 && process.env.NODE_ENV === 'production') {
-    console.warn('Environment configuration issues:', errors);
+  // Log errors with clear instructions
+  if (errors.length > 0) {
+    if (process.env.NODE_ENV === 'development') {
+      console.warn('Environment configuration issues:', errors);
+      console.error('⚠️ Missing environment variables! Please create a .env.local file with:');
+      console.error('NEXT_PUBLIC_API_URL=https://your-api-url/api');
+      console.error('NODE_ENV=development');
+      console.error('\nCopy from .env.example for reference.');
+    }
   }
 
   return {
-    NEXT_PUBLIC_API_URL: config.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api',
-    NODE_ENV: (config.NODE_ENV || 'development') as 'development' | 'production' | 'test',
+    NEXT_PUBLIC_API_URL: config.NEXT_PUBLIC_API_URL,
+    NODE_ENV: (config.NODE_ENV || process.env.NODE_ENV || 'development') as 'development' | 'production' | 'test',
     NEXT_PUBLIC_ENABLE_ANALYTICS: config.NEXT_PUBLIC_ENABLE_ANALYTICS || false,
     NEXT_PUBLIC_ENABLE_ERROR_MONITORING: config.NEXT_PUBLIC_ENABLE_ERROR_MONITORING || false,
   };

@@ -33,8 +33,18 @@ export async function GET(request: NextRequest) {
       queryParams.set(key, value);
     }
 
-    // Get backend URL from environment
-    const backendUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+    // Get backend URL from environment (security: no hardcoded URLs)
+    const backendUrl = process.env.NEXT_PUBLIC_API_URL;
+    if (!backendUrl) {
+      return NextResponse.json(
+        { 
+          error: 'API URL not configured',
+          status: 500 
+        },
+        { status: 500 }
+      );
+    }
+    
     const url = `${backendUrl}/products?${queryParams.toString()}`;
 
     logger.apiRequest('GET', url, { queryParams: Object.fromEntries(queryParams) });

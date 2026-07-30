@@ -23,7 +23,18 @@ async function fetchWithTimeout(url: string, options: RequestInit = {}, timeoutM
  */
 export async function GET() {
   try {
-    const backendUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+    // Get backend URL from environment (security: no hardcoded URLs)
+    const backendUrl = process.env.NEXT_PUBLIC_API_URL;
+    if (!backendUrl) {
+      return NextResponse.json(
+        { 
+          error: 'API URL not configured',
+          status: 500 
+        },
+        { status: 500 }
+      );
+    }
+    
     const url = `${backendUrl}/categories`;
 
     logger.apiRequest('GET', url);

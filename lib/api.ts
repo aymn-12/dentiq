@@ -6,16 +6,6 @@ import {
   OrderPayload,
   CreatedOrderResponse,
 } from '../types';
-import { useEnvConfig } from './env';
-
-const getBaseUrl = () => {
-  try {
-    const env = useEnvConfig();
-    return env.NEXT_PUBLIC_API_URL;
-  } catch {
-    return process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
-  }
-};
 
 /** Fetch with a timeout — prevents indefinite blocking on slow backend */
 async function fetchWithTimeout(url: string, options: RequestInit & { next?: any } = {}, timeoutMs = 45000) {
@@ -35,6 +25,20 @@ async function fetchWithTimeout(url: string, options: RequestInit & { next?: any
 }
 
 /**
+ * Get API URL from environment configuration
+ * Throws error if API URL is not configured (security: no hardcoded URLs)
+ */
+function getApiUrl(): string {
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+  if (!apiUrl) {
+    throw new Error(
+      'API URL not configured. Please set NEXT_PUBLIC_API_URL in your .env.local file.'
+    );
+  }
+  return apiUrl;
+}
+
+/**
  * Fetch products from GET /api/products
  */
 export async function fetchProducts(params: ProductQueryParams = {}): Promise<ProductsResponse> {
@@ -50,7 +54,7 @@ export async function fetchProducts(params: ProductQueryParams = {}): Promise<Pr
   if (params.page) query.set('page', params.page.toString());
   if (params.limit) query.set('limit', params.limit.toString());
 
-  const url = `${getBaseUrl()}/products?${query.toString()}`;
+  const url = `${getApiUrl()}/products?${query.toString()}`;
   const res = await fetchWithTimeout(url, {
     method: 'GET',
     headers: { 'Content-Type': 'application/json' },
@@ -69,7 +73,7 @@ export async function fetchProducts(params: ProductQueryParams = {}): Promise<Pr
  * Fetch single product detail from GET /api/products/:id
  */
 export async function fetchProductById(id: string): Promise<Product> {
-  const res = await fetchWithTimeout(`${getBaseUrl()}/products/${id}`, {
+  const res = await fetchWithTimeout(`${getApiUrl()}/products/${id}`, {
     method: 'GET',
     headers: { 'Content-Type': 'application/json' },
     next: { revalidate: 60 },
@@ -87,7 +91,7 @@ export async function fetchProductById(id: string): Promise<Product> {
  * Fetch categories from GET /api/categories
  */
 export async function fetchCategories(): Promise<Category[]> {
-  const res = await fetchWithTimeout(`${getBaseUrl()}/categories`, {
+  const res = await fetchWithTimeout(`${getApiUrl()}/categories`, {
     method: 'GET',
     headers: { 'Content-Type': 'application/json' },
     next: { revalidate: 300 },
@@ -121,7 +125,7 @@ export async function createOrder(payload: OrderPayload): Promise<CreatedOrderRe
     })),
   };
 
-  const res = await fetch(`${getBaseUrl()}/orders`, {
+  const res = await fetch(`${getApiUrl()}/orders`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
