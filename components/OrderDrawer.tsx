@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useOrder } from '../context/OrderContext';
 import { createOrder } from '../lib/api';
 import { CustomerInfo, OrderPayload } from '../types';
+import { validateCustomerInfo, sanitizeInput } from '../lib/validation';
 import {
   X,
   Plus,
@@ -59,33 +60,10 @@ export default function OrderDrawer() {
 
   if (!isDrawerOpen) return null;
 
-
   const validateForm = (): boolean => {
-    const errors: Partial<Record<keyof CustomerInfo, string>> = {};
-
-    if (!formData.customerName.trim() || formData.customerName.trim().length < 2) {
-      errors.customerName = 'الرجاء إدخال الاسم الكامل (حرفين على الأقل)';
-    }
-
-    const cleanPhone = formData.phoneNumber.replace(/[\s\-\(\)\.\+]+/g, '');
-    if (!cleanPhone || cleanPhone.length < 7 || cleanPhone.length > 20 || !/^\d+$/.test(cleanPhone)) {
-      errors.phoneNumber = 'الرجاء إدخال رقم هاتف صحيح (أرقام فقط، بين 7 و 20 رقم)';
-    }
-
-    if (!formData.city.trim()) {
-      errors.city = 'الرجاء تحديد أو كتابة المدينة';
-    }
-
-    if (!formData.area.trim()) {
-      errors.area = 'الرجاء إدخال المنطقة أو الحي';
-    }
-
-    if (!formData.deliveryAddress.trim() || formData.deliveryAddress.trim().length < 5) {
-      errors.deliveryAddress = 'الرجاء إدخال عنوان التوصيل بالتفصيل (5 أحرف على الأقل)';
-    }
-
-    setFormErrors(errors);
-    return Object.keys(errors).length === 0;
+    const validation = validateCustomerInfo(formData);
+    setFormErrors(validation.errors);
+    return validation.isValid;
   };
 
   const handleSubmitOrder = async (e: React.FormEvent) => {
@@ -106,12 +84,12 @@ export default function OrderDrawer() {
     try {
       // Build order payload ensuring STRICT compliance: NO FINANCIAL FIELDS!
       const payload: OrderPayload = {
-        customerName: formData.customerName,
-        phoneNumber: formData.phoneNumber,
-        city: formData.city,
-        area: formData.area,
-        deliveryAddress: formData.deliveryAddress,
-        notes: formData.notes,
+        customerName: sanitizeInput(formData.customerName),
+        phoneNumber: sanitizeInput(formData.phoneNumber),
+        city: sanitizeInput(formData.city),
+        area: sanitizeInput(formData.area),
+        deliveryAddress: sanitizeInput(formData.deliveryAddress),
+        notes: formData.notes ? sanitizeInput(formData.notes) : '',
         items: items.map((i) => ({
           productId: i.product._id,
           quantity: i.quantity,

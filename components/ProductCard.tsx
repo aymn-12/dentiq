@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Product } from '../types';
+import { Product, isProductImage, isImageUrl } from '../types';
 import { useOrder } from '../context/OrderContext';
 import { useToast } from './ui/toast';
 import { Badge } from './ui/badge';
@@ -34,11 +34,21 @@ export default function ProductCard({ product, categoryName, priority = false }:
   const existingInOrder = items.find((i) => i.product._id === product._id);
 
   // Extract image URL accurately whether product.images is string[] or object[]
-  const getImageUrl = () => {
+  const getImageUrl = (): string | null => {
     if (imgError || !product.images || product.images.length === 0) return null;
-    const imgObj: any = product.images[0];
-    if (typeof imgObj === 'string' && imgObj.trim()) return imgObj.trim();
-    if (typeof imgObj === 'object' && imgObj !== null && imgObj.url && imgObj.url.trim()) return imgObj.url.trim();
+    
+    const firstImage = product.images[0];
+    
+    // Handle string URLs
+    if (isImageUrl(firstImage)) {
+      return firstImage.trim();
+    }
+    
+    // Handle ProductImage objects
+    if (isProductImage(firstImage)) {
+      return firstImage.url.trim();
+    }
+    
     return null;
   };
 

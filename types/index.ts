@@ -2,6 +2,24 @@ export interface ProductImage {
   url: string;
 }
 
+// Type guard for ProductImage
+export function isProductImage(obj: unknown): obj is ProductImage {
+  return (
+    typeof obj === 'object' &&
+    obj !== null &&
+    'url' in obj &&
+    typeof (obj as ProductImage).url === 'string'
+  );
+}
+
+// Type guard for string image URLs
+export function isImageUrl(obj: unknown): obj is string {
+  return typeof obj === 'string' && obj.trim().length > 0;
+}
+
+// Unified type for all image representations
+export type ImageRepresentation = ProductImage | string;
+
 export interface Product {
   _id: string;
   name: string;

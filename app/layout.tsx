@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cairo, Tajawal } from "next/font/google";
 import "./globals.css";
 import { OrderProvider } from "../context/OrderContext";
+import { ErrorBoundary } from "../components/ErrorBoundary";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import OrderDrawer from "../components/OrderDrawer";
@@ -39,14 +40,16 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" className={`${cairo.variable} ${tajawal.variable}`}>
       <body className="font-sans bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col selection:bg-sky-500 selection:text-white">
-        <ToastProvider>
-          <OrderProvider>
-            <Navbar />
-            <main className="flex-grow page-enter">{children}</main>
-            <Footer />
-            <OrderDrawer />
-          </OrderProvider>
-        </ToastProvider>
+        <ErrorBoundary>
+          <ToastProvider>
+            <OrderProvider>
+              <Navbar />
+              <main className="flex-grow page-enter">{children}</main>
+              <Footer />
+              <OrderDrawer />
+            </OrderProvider>
+          </ToastProvider>
+        </ErrorBoundary>
       </body>
     </html>
   );
