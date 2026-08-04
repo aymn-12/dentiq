@@ -274,7 +274,7 @@ export default function HomePage() {
                 <span className="text-sky-400">العيادة بدون تعقيدات</span>
               </h3>
               <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-lg">
-                تصفح المواد والأدوات السنية، اختر الكميات المطلوبة مباشرة، وقدم طلبك فوراً
+                تصفح المواد ومستلزمات الاسنان, اختر الكميات المطلوبة مباشرة، وقدم طلبك فوراً
                 برقم الهاتف وعنوان التوصيل ليقوم فريقنا بتجهيز شحنتك على الفور.
               </p>
               <div className="pt-2 flex flex-wrap gap-4">

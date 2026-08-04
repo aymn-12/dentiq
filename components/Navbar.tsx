@@ -110,7 +110,7 @@ export default function Navbar() {
               <div className="h-8 w-8 rounded-full bg-gradient-to-br from-sky-600 to-sky-800 flex items-center justify-center text-white shadow-lg shadow-sky-600/20 group-hover:scale-105 transition-all duration-300">
                 <Stethoscope className="h-4 w-4 text-white" />
               </div>
-              <span className="text-lg font-bold text-slate-900 group-hover:text-sky-600 transition-colors">
+              <span suppressHydrationWarning className="text-lg font-bold text-slate-900 group-hover:text-sky-600 transition-colors">
                 دينتيك
               </span>
             </Link>
@@ -140,6 +140,7 @@ export default function Navbar() {
                 <form onSubmit={handleSearchSubmit} className="group relative">
                   <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 group-focus-within:text-sky-600 transition-colors" />
                   <input
+                    suppressHydrationWarning
                     type="text"
                     placeholder="بحث عن منتج..."
                     value={searchQuery}
@@ -216,7 +217,7 @@ export default function Navbar() {
                 className="relative h-9 px-4 rounded-full bg-gradient-to-r from-sky-600 to-sky-700 hover:from-sky-700 hover:to-sky-800 text-white text-xs font-bold flex items-center gap-2 shadow-md shadow-sky-600/20 active:scale-95 transition-all duration-200"
               >
                 <ShoppingBag className="w-4 h-4" />
-                <span>الطلب المباشر</span>
+                <span suppressHydrationWarning>الطلب المباشر</span>
                 {totalCount > 0 && (
                   <span className="w-4 h-4 rounded-full bg-white text-sky-700 text-[10px] font-black flex items-center justify-center">
                     {totalCount}
