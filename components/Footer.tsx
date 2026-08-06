@@ -70,25 +70,17 @@ export default function Footer() {
 
             <div className="flex items-center gap-4">
               <a
-                href="tel:07800000000"
-                className="h-9 w-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 hover:text-sky-600 hover:border-sky-200 hover:bg-sky-50 transition-all duration-300 hover:-translate-y-1"
-                aria-label="Phone"
+                href="https://wa.me/9647833666410"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-10 w-10 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition-all duration-300 hover:-translate-y-1"
+                aria-label="WhatsApp"
+                title="تواصل عبر الواتساب: ٠٧٨٣٣٦٦٦٤١٠"
               >
-                <PhoneCall size={16} />
+                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.94 9.94 0 001.356 5.034l-1.44 5.258 5.385-1.412a9.957 9.957 0 004.689 1.171h.005c5.507 0 9.99-4.478 9.99-9.985 0-2.667-1.039-5.174-2.926-7.061C17.19 3.04 14.68 2 12.012 2zm5.836 14.414c-.244.688-1.206 1.258-1.956 1.424-.516.113-1.19.204-3.454-.736-2.894-1.201-4.757-4.14-4.901-4.332-.144-.191-1.171-1.558-1.171-2.97 0-1.413.737-2.109.999-2.395.263-.287.575-.359.767-.359.191 0 .383.002.551.011.178.009.418-.068.654.498.244.588.837 2.04.91 2.184.072.144.12.312.024.503-.096.191-.144.312-.287.479-.144.168-.303.376-.432.504-.144.144-.296.3-.127.588.168.287.747 1.233 1.603 1.996 1.101.981 2.031 1.286 2.318 1.43.287.144.455.12.623-.072.168-.192.719-.838.911-1.125.192-.287.383-.239.647-.144.263.096 1.677.79 1.964.933.287.144.479.215.551.335.072.12.072.695-.172 1.383z"/>
+                </svg>
               </a>
-              <a
-                href="mailto:info@dentiq.com"
-                className="h-9 w-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 hover:text-sky-600 hover:border-sky-200 hover:bg-sky-50 transition-all duration-300 hover:-translate-y-1"
-                aria-label="Email"
-              >
-                <Mail size={16} />
-              </a>
-              <div
-                className="h-9 w-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 hover:text-sky-600 hover:border-sky-200 hover:bg-sky-50 transition-all duration-300 hover:-translate-y-1"
-                aria-label="Location"
-              >
-                <MapPin size={16} />
-              </div>
             </div>
           </div>
 
