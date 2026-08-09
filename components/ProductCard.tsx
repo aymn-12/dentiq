@@ -1,21 +1,18 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
-import { Product, isProductImage, isImageUrl } from '../types';
+import Link from 'next/link';
+import { Product } from '../types';
 import { useOrder } from '../context/OrderContext';
-import { useToast } from './ui/toast';
-import { Badge } from './ui/badge';
-import { Button } from './ui/button';
 import {
+  ShoppingBag,
+  Zap,
+  CheckCircle,
+  Eye,
   Plus,
   Minus,
-  ShoppingBag,
-  CheckCircle,
   AlertCircle,
-  Eye,
-  Zap,
 } from 'lucide-react';
 
 interface ProductCardProps {
@@ -24,64 +21,49 @@ interface ProductCardProps {
   priority?: boolean;
 }
 
-export default function ProductCard({ product, categoryName, priority = false }: ProductCardProps) {
+export default function ProductCard({
+  product,
+  categoryName,
+  priority = false,
+}: ProductCardProps) {
   const { addToOrder, openDrawer, items } = useOrder();
-  const { toast } = useToast();
   const [selectedQty, setSelectedQty] = useState(1);
   const [isAdded, setIsAdded] = useState(false);
   const [imgError, setImgError] = useState(false);
 
+  const isAvailable = product.stock > 0 && product.isActive !== false;
   const existingInOrder = items.find((i) => i.product._id === product._id);
 
-  // Extract image URL accurately whether product.images is string[] or object[]
-  const getImageUrl = (): string | null => {
-    if (imgError || !product.images || product.images.length === 0) return null;
-    
-    const firstImage = product.images[0];
-    
-    // Handle string URLs
-    if (isImageUrl(firstImage)) {
-      return firstImage.trim();
-    }
-    
-    // Handle ProductImage objects
-    if (isProductImage(firstImage)) {
-      return firstImage.url.trim();
-    }
-    
+  const getImageUrl = (imgObj: any) => {
+    if (!imgObj) return null;
+    if (typeof imgObj === 'string' && imgObj.trim()) return imgObj.trim();
+    if (typeof imgObj === 'object' && imgObj.url && imgObj.url.trim()) return imgObj.url.trim();
     return null;
   };
 
-  const primaryImage = getImageUrl();
-
-
-  const isAvailable = product.stock > 0 && product.isActive !== false;
+  const firstImage =
+    product.images && product.images.length > 0 ? getImageUrl(product.images[0]) : null;
+  const primaryImage = !imgError && firstImage ? firstImage : '/photo_2026-07-28_02-11-17.jpg';
 
   const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault();
-    e.stopPropagation();
     if (!isAvailable) return;
-
     addToOrder(product, selectedQty);
     setIsAdded(true);
-    toast(`تمت إضافة "${product.name}" إلى الطلب ✓`, 'success');
-    setTimeout(() => setIsAdded(false), 1800);
+    setTimeout(() => setIsAdded(false), 1500);
   };
 
   const handleQuickOrder = (e: React.MouseEvent) => {
     e.preventDefault();
-    e.stopPropagation();
     if (!isAvailable) return;
-
     addToOrder(product, selectedQty);
     openDrawer();
-    toast(`تمت إضافة "${product.name}" — افتح الطلب لإتمامه`, 'info');
   };
 
   return (
     <div className="group relative rounded-2xl overflow-hidden border border-slate-200/80 bg-white hover:border-sky-300/80 hover:shadow-xl hover:shadow-sky-500/10 transition-all duration-300 flex flex-col justify-between">
-      {/* Top Image Container — 4:3 Standard Ratio */}
-      <div className="relative aspect-4/3 w-full bg-white p-2 overflow-hidden flex items-center justify-center border-b border-slate-100/80">
+      {/* Top Image Container */}
+      <div className="relative aspect-4/3 w-full bg-slate-50 overflow-hidden card-image-zoom">
         {primaryImage ? (
           <Image
             src={primaryImage}
@@ -91,7 +73,7 @@ export default function ProductCard({ product, categoryName, priority = false }:
             priority={priority}
             sizes="(max-width: 639px) 50vw, (max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw"
             onError={() => setImgError(true)}
-            className="object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-105"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.07]"
           />
         ) : (
           <Image
@@ -100,12 +82,21 @@ export default function ProductCard({ product, categoryName, priority = false }:
             fill
             priority={priority}
             sizes="(max-width: 639px) 50vw, (max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw"
-            className="object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-105"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.07]"
           />
         )}
 
         {/* Subtle gradient overlay on hover */}
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+
+        {/* Category Badge — top right */}
+        {categoryName && (
+          <div className="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 z-10 max-w-[60%] truncate">
+            <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[9px] sm:text-[10px] font-bold bg-white/95 text-sky-700 backdrop-blur-md border border-sky-200/80 shadow-xs block truncate">
+              {categoryName}
+            </span>
+          </div>
+        )}
 
         {/* Stock Status Badge — top left */}
         <div className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 z-10">
@@ -134,11 +125,6 @@ export default function ProductCard({ product, categoryName, priority = false }:
       {/* Content Section */}
       <div className="p-2.5 sm:p-3.5 flex-grow flex flex-col justify-between space-y-2 sm:space-y-3">
         <div>
-          {categoryName && (
-            <span className="text-[10px] font-bold text-sky-600 truncate block mb-1">
-              {categoryName}
-            </span>
-          )}
           <Link href={`/products/${product._id}`} className="block">
             <h3 className="text-xs sm:text-sm font-bold text-slate-900 line-clamp-2 sm:line-clamp-1 leading-snug group-hover:text-sky-600 transition-colors duration-200">
               {product.name}
@@ -214,17 +200,17 @@ export default function ProductCard({ product, categoryName, priority = false }:
               </button>
 
               {existingInOrder && (
-                <p className="text-[9px] sm:text-[10px] text-center text-sky-600 font-semibold truncate">
-                  مضاف بالطلب ({existingInOrder.quantity} قطعة)
+                <p className="text-[10px] text-center text-sky-600 font-semibold">
+                  محدد حالياً ({existingInOrder.quantity} قطعة)
                 </p>
               )}
             </div>
           ) : (
             <button
               disabled
-              className="w-full h-8 sm:h-9 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-100 text-slate-400 flex items-center justify-center gap-1 cursor-not-allowed"
+              className="w-full h-8 sm:h-9 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-100 text-slate-400 flex items-center justify-center gap-1.5 cursor-not-allowed"
             >
-              <AlertCircle className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> غير متوفر
+              <AlertCircle className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> غير متوفر بالمخزون
             </button>
           )}
         </div>

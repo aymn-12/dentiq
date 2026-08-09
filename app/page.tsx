@@ -104,6 +104,7 @@ export default function HomePage() {
                       <Search className="w-4 h-4" />
                     </div>
                     <input
+                      suppressHydrationWarning
                       type="text"
                       name="search"
                       placeholder="ابحث عن أداة، مادة حشوة، أو جهاز تعقيم..."
