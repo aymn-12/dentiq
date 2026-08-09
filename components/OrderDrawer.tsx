@@ -122,15 +122,18 @@ export default function OrderDrawer() {
 
       {/* Drawer Container */}
       <div className="relative w-full max-w-lg lg:max-w-md xl:max-w-lg bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-300 container-type:inline-size">
+        {/* Mobile Pull Handle */}
+        <div className="w-12 h-1 bg-slate-300 rounded-full mx-auto my-2 shrink-0 sm:hidden" />
+
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
           <div className="flex items-center space-x-2 space-x-reverse">
-            <div className="p-2 bg-sky-100 text-sky-700 rounded-lg">
+            <div className="p-2 bg-sky-100 text-sky-700 rounded-xl shadow-xs">
               <ShoppingBag className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-slate-900">قائمة الطلب المباشر</h3>
-              <p className="text-xs text-slate-500">
+              <h3 className="text-base sm:text-lg font-bold text-slate-900">قائمة الطلب المباشر</h3>
+              <p className="text-[11px] sm:text-xs text-slate-500">
                 {items.length === 0
                   ? 'لا توجد منتجات محددة'
                   : `إجمالي المنتجات: ${totalCount} قطعة (${items.length} صنف)`}
@@ -139,7 +142,7 @@ export default function OrderDrawer() {
           </div>
           <button
             onClick={handleResetAndClose}
-            className="p-3 sm:p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-200/50 rounded-lg transition-colors"
+            className="p-2.5 sm:p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-200/50 rounded-xl transition-colors touch-active"
             aria-label="إغلاق"
           >
             <X className="w-5 h-5" />
@@ -241,7 +244,7 @@ export default function OrderDrawer() {
                       <div className="flex-grow min-w-0">
                         <h4 className="text-xs font-bold text-slate-900 truncate">{product.name}</h4>
                         <p className="text-[11px] text-sky-700 font-semibold mt-0.5">
-                          {product.price ? product.price.toLocaleString('ar-IQ') : 0} د.ع للقطعة
+                          {product.price ? product.price.toLocaleString('en-US') : 0} د.ع للقطعة
                         </p>
 
                         <div className="flex items-center justify-between mt-2">
@@ -388,11 +391,11 @@ export default function OrderDrawer() {
 
         {/* Footer Actions */}
         {step !== 'success' && items.length > 0 && (
-          <div className="p-4 sm:p-5 border-t border-slate-100 bg-slate-50/80 space-y-3">
+          <div className="p-4 sm:p-5 border-t border-slate-100 bg-slate-50/90 backdrop-blur-md space-y-3">
             <div className="flex items-center justify-between text-xs text-slate-600">
-              <span>تقدير المجموع ({totalCount} قطعة):</span>
-              <span className="text-base font-extrabold text-slate-900">
-                {estimatedTotal.toLocaleString('ar-IQ')} <span className="text-sky-600 text-xs font-bold">د.ع</span>
+              <span className="font-bold">تقدير المجموع ({totalCount} قطعة):</span>
+              <span className="text-base sm:text-lg font-black text-slate-900 font-mono">
+                {estimatedTotal.toLocaleString('en-US')} <span className="text-sky-600 text-xs font-bold font-sans">د.ع</span>
               </span>
             </div>
 
@@ -400,7 +403,7 @@ export default function OrderDrawer() {
               <button
                 type="button"
                 onClick={() => setStep('form')}
-                className="w-full py-3 bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm rounded-xl transition-all shadow-md shadow-sky-600/20 flex items-center justify-center"
+                className="w-full py-3.5 sm:py-3 bg-gradient-to-r from-sky-600 via-sky-600 to-sky-700 hover:from-sky-500 hover:to-sky-700 text-white font-bold text-xs sm:text-sm rounded-xl transition-all shadow-md shadow-sky-600/25 flex items-center justify-center glow-sky-sm touch-active"
               >
                 المتابعة لإدخال بيانات التوصيل <SendHorizontal className="w-4 h-4 mr-2 rotate-180" />
               </button>
@@ -409,7 +412,7 @@ export default function OrderDrawer() {
                 <button
                   type="button"
                   onClick={() => setStep('cart')}
-                  className="w-1/3 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs rounded-xl transition-colors"
+                  className="w-1/3 py-3 bg-slate-200/80 hover:bg-slate-300 text-slate-700 font-bold text-xs rounded-xl transition-colors touch-active"
                 >
                   تعديل المواد
                 </button>
@@ -417,7 +420,7 @@ export default function OrderDrawer() {
                   type="button"
                   onClick={handleSubmitOrder}
                   disabled={loading}
-                  className="w-2/3 py-3 bg-sky-600 hover:bg-sky-700 disabled:bg-sky-400 text-white font-bold text-xs rounded-xl transition-all shadow-md shadow-sky-600/20 flex items-center justify-center"
+                  className="w-2/3 py-3.5 sm:py-3 bg-gradient-to-r from-sky-600 via-sky-600 to-sky-700 hover:from-sky-500 hover:to-sky-700 disabled:bg-sky-400 text-white font-bold text-xs sm:text-sm rounded-xl transition-all shadow-md shadow-sky-600/25 flex items-center justify-center glow-sky-sm touch-active"
                 >
                   {loading ? (
                     <>

@@ -213,30 +213,32 @@ function ProductsContent() {
             </button>
           </div>
 
-          {/* Collapsible Category Chips */}
+          {/* Collapsible Category Chips (Touch Scrollable on Mobile) */}
           {(showFilters || hasActiveFilters) && categories.length > 0 && (
             <div className="border-t border-slate-100 p-4 space-y-4">
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                   <Layers className="w-3.5 h-3.5 text-sky-500" />
-                  <span>التصنيفات</span>
+                  <span>التصنيفات الطبية</span>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                {/* Horizontal scrollable category container on mobile */}
+                <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide py-1 px-0.5 max-w-full">
                   <button
                     onClick={() => handleCategorySelect('')}
-                    className={`category-chip ${selectedCategory === '' ? 'active' : 'inactive'}`}
+                    className={`category-chip shrink-0 touch-active ${selectedCategory === '' ? 'active glow-sky-sm' : 'inactive'}`}
                   >
                     جميع الأصناف
                   </button>
                   {categories.map((cat) => {
                     const Icon = getCategoryIcon(cat.name);
+                    const isCatActive = selectedCategory === cat._id;
                     return (
                       <button
                         key={cat._id}
                         onClick={() => handleCategorySelect(cat._id)}
-                        className={`category-chip ${selectedCategory === cat._id ? 'active' : 'inactive'}`}
+                        className={`category-chip shrink-0 touch-active ${isCatActive ? 'active glow-sky-sm' : 'inactive'}`}
                       >
-                        <Icon className="w-3 h-3" />
+                        <Icon className="w-3.5 h-3.5" />
                         {cat.name}
                       </button>
                     );

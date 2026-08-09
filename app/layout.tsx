@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cairo, Tajawal } from "next/font/google";
+import { Noto_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import { OrderProvider } from "../context/OrderContext";
 import { ErrorBoundary } from "../components/ErrorBoundary";
@@ -8,16 +8,11 @@ import Footer from "../components/Footer";
 import OrderDrawer from "../components/OrderDrawer";
 import { ToastProvider } from "../components/ui/toast";
 
-const cairo = Cairo({
-  subsets: ["arabic", "latin"],
-  variable: "--font-cairo",
-  weight: ["300", "400", "500", "600", "700", "800"],
-});
-
-const tajawal = Tajawal({
+const notoSansArabic = Noto_Sans_Arabic({
   subsets: ["arabic"],
-  variable: "--font-tajawal",
-  weight: ["300", "400", "500", "700"],
+  variable: "--font-noto-sans-arabic",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -38,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar" dir="rtl" className={`${cairo.variable} ${tajawal.variable}`} suppressHydrationWarning>
+    <html lang="ar" dir="rtl" className={notoSansArabic.variable} suppressHydrationWarning>
       <body className="font-sans bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col selection:bg-sky-500 selection:text-white" suppressHydrationWarning>
         <ErrorBoundary>
           <ToastProvider>

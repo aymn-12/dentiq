@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────
@@ -7,8 +8,7 @@
 :root {
   --background: #f8fafc;
   --foreground: #0f172a;
-  --font-sans: var(--font-cairo), system-ui, -apple-system, sans-serif;
-  --font-tajawal: var(--font-tajawal), system-ui, sans-serif;
+  --font-sans: var(--font-noto-sans-arabic), 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
   /* Clinical Sky Blue System */
   --sky-50: #f0f9ff;
   --sky-100: #e0f2fe;
@@ -50,12 +50,18 @@ body {
   background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
 }
 
+/* Mobile Utilities */
+.touch-active:active {
+  transform: scale(0.97);
+  transition: transform 0.1s ease;
+}
+
 /* Glassmorphism — used on hero search, drawers, etc. */
 .glass {
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(226, 232, 240, 0.8);
 }
 
 /* Subtle scrollbar-hide utility */
@@ -67,12 +73,17 @@ body {
   display: none;
 }
 
-/* Grid background pattern (like Bookora) */
+/* Grid background pattern */
 .grid-pattern {
   background-image:
-    linear-gradient(rgba(2, 132, 199, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(2, 132, 199, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+/* ─── Gradient Orbs (Disabled) ─── */
+.gradient-orb {
+  display: none;
 }
 
 /* ─── Gradient Orbs (ambient glow) ─── */

@@ -101,13 +101,13 @@ export default function Navbar() {
   return (
     <nav className="sticky top-3 z-40 w-full py-2 sm:py-4 pointer-events-none transition-all duration-300">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 pointer-events-auto">
-        {/* Gradient Border Wrapper - Bookora Style */}
-        <div className="relative rounded-full p-[1px] bg-gradient-to-r from-sky-500/20 via-sky-300/10 to-sky-500/20 shadow-[0_8px_32px_rgba(2,132,199,0.1)]">
-          <div className="flex h-14 items-center justify-between px-4 sm:px-6 rounded-full bg-white/90 backdrop-blur-3xl border border-slate-100">
+        {/* Clean Border Wrapper */}
+        <div className="relative rounded-full p-[1px] bg-slate-200/80 shadow-sm">
+          <div className="flex h-14 items-center justify-between px-4 sm:px-6 rounded-full bg-white/95 backdrop-blur-md border border-slate-100">
             
             {/* Logo (RTL Right side) */}
             <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-              <div className="h-8 w-8 rounded-full bg-gradient-to-br from-sky-600 to-sky-800 flex items-center justify-center text-white shadow-lg shadow-sky-600/20 group-hover:scale-105 transition-all duration-300">
+              <div className="h-8 w-8 rounded-full bg-gradient-to-br from-sky-600 to-sky-800 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-all duration-300">
                 <Stethoscope className="h-4 w-4 text-white" />
               </div>
               <span suppressHydrationWarning className="text-lg font-bold text-slate-900 group-hover:text-sky-600 transition-colors">
@@ -214,12 +214,13 @@ export default function Navbar() {
               {/* Direct Order Button */}
               <button
                 onClick={openDrawer}
-                className="relative h-9 px-4 rounded-full bg-gradient-to-r from-sky-600 to-sky-700 hover:from-sky-700 hover:to-sky-800 text-white text-xs font-bold flex items-center gap-2 shadow-md shadow-sky-600/20 active:scale-95 transition-all duration-200"
+                className="relative h-9 px-3.5 sm:px-4 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center gap-2 shadow-sm active:scale-95 transition-all duration-200 touch-active"
               >
                 <ShoppingBag className="w-4 h-4" />
-                <span suppressHydrationWarning>الطلب المباشر</span>
+                <span suppressHydrationWarning className="hidden sm:inline">الطلب المباشر</span>
+                <span suppressHydrationWarning className="sm:hidden">الطلب</span>
                 {totalCount > 0 && (
-                  <span className="w-4 h-4 rounded-full bg-white text-sky-700 text-[10px] font-black flex items-center justify-center">
+                  <span className="w-5 h-5 rounded-full bg-white text-sky-700 text-[10px] font-black flex items-center justify-center shadow-xs">
                     {totalCount}
                   </span>
                 )}
@@ -228,7 +229,7 @@ export default function Navbar() {
               {/* Mobile Menu Button */}
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="lg:hidden p-2 text-slate-600 hover:text-slate-900 rounded-full hover:bg-slate-100 transition-colors"
+                className="lg:hidden p-2 text-slate-600 hover:text-slate-900 rounded-full hover:bg-slate-100 transition-colors touch-active"
                 aria-label="القائمة"
               >
                 {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -237,9 +238,21 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile Menu & Search */}
         {isMobileMenuOpen && (
           <div className="lg:hidden mt-2 p-4 bg-white/98 backdrop-blur-2xl border border-slate-200/90 rounded-2xl shadow-xl space-y-3 animate-in fade-in slide-in-from-top-2 duration-200 pointer-events-auto">
+            {/* Mobile Search Input */}
+            <form onSubmit={(e) => { handleSearchSubmit(e); setIsMobileMenuOpen(false); }} className="relative mb-2">
+              <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <input
+                type="text"
+                placeholder="بحث عن أداة، مادة، أو جهاز..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full h-10 pr-9 pl-3 text-xs bg-slate-100/90 border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+              />
+            </form>
+
             <div className="flex flex-col gap-1">
               {navLinks.map((link) => (
                 <Link
@@ -248,7 +261,7 @@ export default function Navbar() {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all text-right outline-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 border ${
                     isActive(link.href)
-                      ? 'bg-sky-50 text-sky-700 border-sky-100'
+                      ? 'bg-sky-50 text-sky-700 border-sky-100 shadow-xs'
                       : 'text-slate-700 border-transparent hover:bg-slate-50'
                   }`}
                 >

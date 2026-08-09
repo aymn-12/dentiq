@@ -59,13 +59,8 @@ export default function HomePage() {
     <div className="space-y-0 pb-0 overflow-x-hidden">
 
       {/* ─── 1. HERO SECTION ─── */}
-      <section className="relative min-h-[88vh] flex items-center py-16 lg:py-24 overflow-hidden border-b border-slate-100/60">
-        <div className="absolute inset-0 bg-gradient-to-br from-sky-50/80 via-white to-slate-50/90" />
-        <div className="absolute inset-0 grid-pattern opacity-60" />
-        
-        {/* Ambient Glow Orbs */}
-        <div className="gradient-orb gradient-orb-sky absolute w-[500px] h-[500px] top-1/2 left-1/4 -translate-y-1/2 -translate-x-1/2 hidden lg:block" />
-        <div className="gradient-orb gradient-orb-teal absolute w-[400px] h-[400px] bottom-0 right-0 translate-x-1/4 translate-y-1/4 hidden lg:block" />
+      <section className="relative min-h-[85vh] flex items-center py-12 lg:py-20 overflow-hidden border-b border-slate-100/80 bg-white">
+        <div className="absolute inset-0 grid-pattern opacity-40" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
@@ -73,8 +68,8 @@ export default function HomePage() {
             {/* Hero Copy */}
             <div className="lg:col-span-7 space-y-7 text-right">
               <div className="animate-fade-in-down">
-                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-50 border border-sky-200/80 text-sky-700 text-xs font-bold shadow-xs">
-                  <Sparkles className="w-3.5 h-3.5 text-sky-500 animate-pulse-subtle" />
+                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold">
+                  <Sparkles className="w-3.5 h-3.5 text-sky-600" />
                   المتجر الطبي الأول لتجهيزات طب الأسنان
                 </span>
               </div>
@@ -82,7 +77,7 @@ export default function HomePage() {
               <div className="animate-fade-in-up" style={{ animationDelay: '80ms', opacity: 0 }}>
                 <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-6xl font-black text-slate-900 tracking-tight leading-[1.2]">
                   تجهيزات ومعدات<br />
-                  <span className="bg-clip-text text-transparent bg-gradient-to-l from-sky-500 via-sky-600 to-sky-800">
+                  <span className="text-sky-600">
                     طب الأسنان
                   </span>
                   <br />
@@ -100,53 +95,50 @@ export default function HomePage() {
               {/* Search Bar */}
               <div className="animate-fade-in-up" style={{ animationDelay: '240ms', opacity: 0 }}>
                 <div className="relative max-w-2xl">
-                  <div className="relative group">
-                    <div className="absolute -inset-1 bg-gradient-to-r from-sky-500/25 via-sky-400/15 to-sky-600/25 rounded-2xl opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-500" />
-                    <form
-                      action="/products"
-                      method="GET"
-                      className="relative flex items-center bg-white border border-slate-200/90 rounded-2xl shadow-[0_4px_24px_rgba(2,132,199,0.08)] hover:shadow-[0_8px_32px_rgba(2,132,199,0.12)] focus-within:border-sky-400 focus-within:shadow-[0_0_0_4px_rgba(2,132,199,0.08)] p-1.5 transition-all duration-300"
+                  <form
+                    action="/products"
+                    method="GET"
+                    className="relative flex items-center bg-white border border-slate-300 rounded-2xl shadow-sm hover:border-slate-400 focus-within:border-sky-500 p-1.5 transition-all duration-200"
+                  >
+                    <div className="pr-3 text-slate-400">
+                      <Search className="w-4 h-4" />
+                    </div>
+                    <input
+                      type="text"
+                      name="search"
+                      placeholder="ابحث عن أداة، مادة حشوة، أو جهاز تعقيم..."
+                      className="w-full h-11 sm:h-12 bg-transparent text-xs sm:text-sm px-2 outline-none placeholder:text-slate-400 font-medium text-slate-800 text-right"
+                    />
+                    <Button
+                      type="submit"
+                      variant="clinical"
+                      size="lg"
+                      className="h-9 sm:h-10 px-5 rounded-xl font-bold shadow-xs text-xs shrink-0 bg-sky-600 hover:bg-sky-700 text-white"
                     >
-                      <div className="pr-3 text-slate-300">
-                        <Search className="w-4 h-4" />
-                      </div>
-                      <input
-                        type="text"
-                        name="search"
-                        placeholder="ابحث عن أداة، مادة حشوة، أو جهاز تعقيم..."
-                        className="w-full h-11 sm:h-12 bg-transparent text-xs sm:text-sm px-2 outline-none placeholder:text-slate-400 font-medium text-slate-800 text-right"
-                      />
-                      <Button
-                        type="submit"
-                        variant="clinical"
-                        size="lg"
-                        className="h-9 sm:h-10 px-5 rounded-xl font-bold shadow-sm text-xs shrink-0"
-                      >
-                        بحث سريع
-                      </Button>
-                    </form>
-                  </div>
+                      بحث سريع
+                    </Button>
+                  </form>
                 </div>
               </div>
 
               {/* CTA Buttons */}
               <div className="animate-fade-in-up flex flex-wrap items-center gap-4" style={{ animationDelay: '320ms', opacity: 0 }}>
                 <Link href="/products">
-                  <Button variant="clinical" size="lg" className="rounded-xl px-7 font-bold text-sm gap-2 shadow-md shadow-sky-600/20">
+                  <Button variant="clinical" size="lg" className="rounded-xl px-7 font-bold text-sm gap-2 bg-sky-600 hover:bg-sky-700 text-white shadow-sm">
                     تصفح الكتالوج الكامل <ArrowLeft className="w-4 h-4" />
                   </Button>
                 </Link>
               </div>
 
               {/* Trust Badges */}
-              <div className="animate-fade-in-up pt-2 grid grid-cols-3 gap-3 border-t border-slate-200/50" style={{ animationDelay: '400ms', opacity: 0 }}>
+              <div className="animate-fade-in-up pt-2 grid grid-cols-3 gap-3 border-t border-slate-200/60" style={{ animationDelay: '400ms', opacity: 0 }}>
                 {[
                   { icon: BadgeCheck, label: 'معتمد أخصائياً' },
                   { icon: Truck, label: 'شحن لكافة المناطق' },
                   { icon: ShieldCheck, label: 'طلب مباشر مؤكد' },
                 ].map(({ icon: Icon, label }) => (
                   <div key={label} className="flex items-center gap-2 text-xs font-bold text-slate-600">
-                    <div className="w-7 h-7 rounded-lg bg-sky-50 flex items-center justify-center shrink-0">
+                    <div className="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center shrink-0">
                       <Icon className="w-3.5 h-3.5 text-sky-600" />
                     </div>
                     <span>{label}</span>
@@ -158,8 +150,7 @@ export default function HomePage() {
             {/* Hero Image */}
             <div className="lg:col-span-5 relative animate-scale-in" style={{ animationDelay: '160ms' }}>
               <div className="relative mx-auto max-w-sm lg:max-w-none">
-                <div className="absolute -inset-4 rounded-[40px] bg-gradient-to-tr from-sky-400/20 to-sky-200/20 blur-2xl" />
-                <div className="relative rounded-[28px] overflow-hidden border-[3px] border-white shadow-[0_24px_60px_rgba(2,132,199,0.18),0_8px_24px_rgba(0,0,0,0.06)] bg-slate-100 aspect-square">
+                <div className="relative rounded-[28px] overflow-hidden border-2 border-slate-200/90 shadow-md bg-slate-100 aspect-square">
                   <Image
                     src="/photo_2026-07-28_02-11-17.jpg"
                     alt="تجهيزات طب الأسنان - DENTIQ"
