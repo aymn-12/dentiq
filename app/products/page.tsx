@@ -39,19 +39,19 @@ const getCategoryIcon = (name: string) => {
 // Product Skeleton
 function ProductSkeleton() {
   return (
-    <div className="rounded-2xl overflow-hidden border border-slate-200/80 bg-white flex flex-col">
-      <div className="aspect-4/3 skeleton-shimmer" />
+    <div className="rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col">
+      <div className="aspect-4/3 bg-slate-100 dark:bg-slate-800 animate-pulse" />
       <div className="p-4 space-y-3">
-        <div className="h-4 skeleton-shimmer rounded w-4/5" />
-        <div className="h-3 skeleton-shimmer rounded w-full" />
-        <div className="h-3 skeleton-shimmer rounded w-3/4" />
-        <div className="pt-2 border-t border-slate-100 space-y-2">
+        <div className="h-4 bg-slate-100 dark:bg-slate-800 rounded w-4/5 animate-pulse" />
+        <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded w-full animate-pulse" />
+        <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded w-3/4 animate-pulse" />
+        <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
           <div className="flex justify-between">
-            <div className="h-3 skeleton-shimmer rounded w-1/4" />
-            <div className="h-5 skeleton-shimmer rounded w-1/3" />
+            <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded w-1/4 animate-pulse" />
+            <div className="h-5 bg-slate-100 dark:bg-slate-800 rounded w-1/3 animate-pulse" />
           </div>
-          <div className="h-8 skeleton-shimmer rounded-xl" />
-          <div className="h-9 skeleton-shimmer rounded-xl" />
+          <div className="h-8 bg-slate-100 dark:bg-slate-800 rounded-xl animate-pulse" />
+          <div className="h-9 bg-slate-100 dark:bg-slate-800 rounded-xl animate-pulse" />
         </div>
       </div>
     </div>
@@ -100,32 +100,28 @@ function ProductsContent() {
     router.replace(`/products?${current.toString()}`, { scroll: false });
   };
 
-  // Sync URL when debouncedSearch changes
-  useEffect(() => {
-    const currentQuery = searchParams.get('search') || '';
-    if (debouncedSearch !== currentQuery) {
-      updateQueryParams({ search: debouncedSearch.trim() || null, page: '1' });
-    }
-  }, [debouncedSearch]);
-
-  // Fetch products
+  // Fetch products when search, category, or page changes
   useEffect(() => {
     let isMounted = true;
     setLoading(true);
     setError(null);
 
-    fetchProducts({
-      search: debouncedSearch.trim(),
-      category: selectedCategory,
-      sort: 'createdAt',
-      order: 'desc',
+    const query: Record<string, any> = {
       page,
       limit: 12,
-    })
+      sort: 'createdAt',
+      order: 'desc',
+    };
+
+    if (debouncedSearch.trim()) query.search = debouncedSearch.trim();
+    if (selectedCategory) query.category = selectedCategory;
+
+    fetchProducts(query)
       .then((data) => {
-        if (isMounted) {
-          setProducts(data.products || []);
-          setPagination(data.pagination || { page: 1, limit: 12, total: 0, pages: 1 });
+        if (!isMounted) return;
+        setProducts(data.products || []);
+        if (data.pagination) {
+          setPagination(data.pagination);
         }
       })
       .catch((err) => {
@@ -159,15 +155,15 @@ function ProductsContent() {
   const hasActiveFilters = !!selectedCategory || !!debouncedSearch;
 
   return (
-    <div className="min-h-screen bg-slate-50/40">
+    <div className="min-h-screen bg-slate-50/40 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
       {/* Page Header */}
-      <div className="bg-white border-b border-slate-100">
+      <div className="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-1">
-          <p className="text-xs font-bold text-sky-600 uppercase tracking-wider">الكتالوج الطبي الشامل</p>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          <p className="text-xs font-bold text-sky-600 dark:text-sky-400 uppercase tracking-wider">الكتالوج الطبي الشامل</p>
+          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
             مستلزمات وتجهيزات طب الأسنان
           </h1>
-          <p className="text-slate-400 text-xs sm:text-sm">
+          <p className="text-slate-400 dark:text-slate-400 text-xs sm:text-sm">
             {pagination.total > 0
               ? `${pagination.total} منتج متاح للطلب`
               : 'استعرض أدوات التشخيص، مواد الترميم، والمعدات الجراحية'}
@@ -177,7 +173,7 @@ function ProductsContent() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {/* ─── Filter Toolbar ─── */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden transition-colors duration-300">
           {/* Main search bar */}
           <div className="p-4 flex items-center gap-3">
             <form
@@ -192,7 +188,7 @@ function ProductsContent() {
                 placeholder="ابحث باسم المنتج أو الأداة..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full h-11 pr-10 pl-4 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-400 transition-all text-right font-medium"
+                className="w-full h-11 pr-10 pl-4 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-400 transition-all text-right font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
               />
             </form>
             <button
@@ -200,7 +196,7 @@ function ProductsContent() {
               className={`h-11 px-4 rounded-xl border text-xs font-bold flex items-center gap-2 transition-all shrink-0 ${
                 showFilters || hasActiveFilters
                   ? 'bg-sky-600 text-white border-sky-600'
-                  : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-sky-300 hover:text-sky-600'
+                  : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-sky-300 hover:text-sky-600'
               }`}
             >
               <SlidersHorizontal className="w-4 h-4" />
@@ -215,9 +211,9 @@ function ProductsContent() {
 
           {/* Collapsible Category Chips (Touch Scrollable on Mobile) */}
           {(showFilters || hasActiveFilters) && categories.length > 0 && (
-            <div className="border-t border-slate-100 p-4 space-y-4">
+            <div className="border-t border-slate-100 dark:border-slate-800 p-4 space-y-4">
               <div className="space-y-2">
-                <div className="flex items-center gap-2 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                <div className="flex items-center gap-2 text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                   <Layers className="w-3.5 h-3.5 text-sky-500" />
                   <span>التصنيفات الطبية</span>
                 </div>
@@ -250,12 +246,12 @@ function ProductsContent() {
 
           {/* Active filter badges */}
           {hasActiveFilters && (
-            <div className="border-t border-slate-100 px-4 py-3 flex items-center gap-2 flex-wrap text-xs bg-slate-50/60">
-              <span className="text-slate-400 font-bold text-[11px]">الفلاتر النشطة:</span>
+            <div className="border-t border-slate-100 dark:border-slate-800 px-4 py-3 flex items-center gap-2 flex-wrap text-xs bg-slate-50/60 dark:bg-slate-800/40">
+              <span className="text-slate-400 dark:text-slate-500 font-bold text-[11px]">الفلاتر النشطة:</span>
               {activeCategoryObj && (
                 <button
                   onClick={() => handleCategorySelect(selectedCategory)}
-                  className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 font-bold hover:bg-sky-100 transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 font-bold hover:bg-sky-100 transition-colors"
                 >
                   صنف: {activeCategoryObj.name}
                   <X className="w-3 h-3" />
@@ -264,7 +260,7 @@ function ProductsContent() {
               {debouncedSearch && (
                 <button
                   onClick={() => { setSearch(''); updateQueryParams({ search: null, page: '1' }); }}
-                  className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 font-bold hover:bg-slate-200 transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-200 transition-colors"
                 >
                   بحث: {debouncedSearch}
                   <X className="w-3 h-3" />
@@ -288,11 +284,11 @@ function ProductsContent() {
             ))}
           </div>
         ) : error ? (
-          <div className="py-16 bg-red-50 border border-red-200 text-center rounded-2xl space-y-4">
+          <div className="py-16 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-center rounded-2xl space-y-4">
             <div className="empty-state-icon" style={{ background: 'linear-gradient(135deg,#fef2f2,#fee2e2)' }}>
               <PackageX className="w-8 h-8 text-red-400" />
             </div>
-            <p className="text-red-700 text-sm font-bold">{error}</p>
+            <p className="text-red-700 dark:text-red-300 text-sm font-bold">{error}</p>
             <Button onClick={() => setPage(1)} variant="outline" size="sm" className="rounded-xl gap-2">
               <RefreshCw className="w-3.5 h-3.5" /> إعادة المحاولة
             </Button>
@@ -300,11 +296,11 @@ function ProductsContent() {
         ) : products.length === 0 ? (
           <div className="py-20 text-center space-y-5">
             <div className="empty-state-icon">
-              <PackageX className="w-8 h-8 text-sky-300" />
+              <PackageX className="w-8 h-8 text-sky-300 dark:text-sky-500" />
             </div>
             <div className="space-y-2">
-              <h3 className="text-base font-bold text-slate-800">لم يتم العثور على منتجات مطابقة</h3>
-              <p className="text-slate-400 text-xs max-w-xs mx-auto">
+              <h3 className="text-base font-bold text-slate-800 dark:text-slate-200">لم يتم العثور على منتجات مطابقة</h3>
+              <p className="text-slate-400 dark:text-slate-500 text-xs max-w-xs mx-auto">
                 حاول تغيير كلمة البحث أو إعادة ضبط الفلاتر لعرض جميع المنتجات.
               </p>
             </div>
@@ -340,7 +336,7 @@ function ProductsContent() {
                     updateQueryParams({ page: nextP.toString() });
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="flex items-center gap-2 h-10 px-4 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:border-sky-300 hover:text-sky-600 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                  className="flex items-center gap-2 h-10 px-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold text-slate-600 dark:text-slate-300 hover:border-sky-300 dark:hover:border-sky-600 hover:text-sky-600 dark:hover:text-sky-400 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
                 >
                   <ChevronRight className="w-4 h-4" /> السابقة
                 </button>
@@ -348,7 +344,6 @@ function ProductsContent() {
                 <div className="flex items-center gap-1.5">
                   {Array.from({ length: Math.min(pagination.pages, 7) }, (_, i) => {
                     const p = i + 1;
-                    const isActive = p === page;
                     return (
                       <button
                         key={p}
@@ -357,19 +352,16 @@ function ProductsContent() {
                           updateQueryParams({ page: p.toString() });
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
-                        className={`w-9 h-9 rounded-xl text-xs font-bold transition-all ${
-                          isActive
-                            ? 'bg-sky-600 text-white shadow-md shadow-sky-600/25'
-                            : 'bg-white border border-slate-200 text-slate-600 hover:border-sky-300 hover:text-sky-600'
+                        className={`w-10 h-10 rounded-xl text-xs font-bold transition-all ${
+                          page === p
+                            ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
+                            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-sky-300'
                         }`}
                       >
                         {p}
                       </button>
                     );
                   })}
-                  {pagination.pages > 7 && (
-                    <span className="text-xs text-slate-400 px-1">... {pagination.pages}</span>
-                  )}
                 </div>
 
                 <button
@@ -380,7 +372,7 @@ function ProductsContent() {
                     updateQueryParams({ page: nextP.toString() });
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="flex items-center gap-2 h-10 px-4 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:border-sky-300 hover:text-sky-600 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                  className="flex items-center gap-2 h-10 px-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold text-slate-600 dark:text-slate-300 hover:border-sky-300 dark:hover:border-sky-600 hover:text-sky-600 dark:hover:text-sky-400 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
                 >
                   التالية <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -397,28 +389,8 @@ export default function ProductsPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-slate-50/40">
-          <div className="bg-white border-b border-slate-100 py-8">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2">
-              <div className="h-3 w-32 skeleton-shimmer rounded" />
-              <div className="h-8 w-64 skeleton-shimmer rounded" />
-              <div className="h-3 w-48 skeleton-shimmer rounded" />
-            </div>
-          </div>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
-              {Array.from({ length: 8 }).map((_, i) => (
-                <div key={i} className="rounded-2xl overflow-hidden border border-slate-200 bg-white flex flex-col">
-                  <div className="aspect-4/3 skeleton-shimmer" />
-                  <div className="p-4 space-y-3">
-                    <div className="h-4 skeleton-shimmer rounded w-4/5" />
-                    <div className="h-3 skeleton-shimmer rounded w-full" />
-                    <div className="h-9 skeleton-shimmer rounded-xl" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+        <div className="min-h-screen bg-slate-50/40 dark:bg-slate-950 py-12 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-full border-2 border-sky-600 border-t-transparent animate-spin" />
         </div>
       }
     >

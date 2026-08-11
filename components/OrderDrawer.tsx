@@ -17,7 +17,12 @@ import {
   Loader2,
   ShieldCheck,
   SendHorizontal,
+  Info,
 } from 'lucide-react';
+import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+import { Stepper } from '@/components/ui/stepper';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 
 export default function OrderDrawer() {
   const { items, updateQuantity, removeFromOrder, clearOrder, estimatedTotal, totalCount, isDrawerOpen, closeDrawer } =
@@ -115,24 +120,26 @@ export default function OrderDrawer() {
     closeDrawer();
   };
 
+  const activeStepNumber = step === 'cart' ? 1 : step === 'form' ? 2 : 3;
+
   return (
     <div className="fixed inset-0 z-50 overflow-hidden bg-slate-900/60 backdrop-blur-xs flex justify-end transition-opacity">
       {/* Backdrop click to close */}
       <div className="absolute inset-0" onClick={handleResetAndClose} />
 
       {/* Drawer Container */}
-      <div className="relative w-full max-w-lg lg:max-w-md xl:max-w-lg bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-300 container-type:inline-size">
+      <div className="relative w-full max-w-lg lg:max-w-md xl:max-w-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 h-full shadow-2xl flex flex-col z-10 border-r border-slate-100 dark:border-slate-800 animate-in slide-in-from-left duration-300">
         {/* Mobile Pull Handle */}
-        <div className="w-12 h-1 bg-slate-300 rounded-full mx-auto my-2 shrink-0 sm:hidden" />
+        <div className="w-12 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto my-2 shrink-0 sm:hidden" />
 
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
+        <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/80 dark:bg-slate-800/80">
           <div className="flex items-center space-x-2 space-x-reverse">
-            <div className="p-2 bg-sky-100 text-sky-700 rounded-xl shadow-xs">
+            <div className="p-2 bg-sky-100 dark:bg-sky-950/60 text-sky-700 dark:text-sky-400 rounded-xl shadow-xs">
               <ShoppingBag className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base sm:text-lg font-bold text-slate-900">قائمة الطلب المباشر</h3>
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">قائمة الطلب المباشر</h3>
               <p className="text-[11px] sm:text-xs text-slate-500">
                 {items.length === 0
                   ? 'لا توجد منتجات محددة'
@@ -149,67 +156,82 @@ export default function OrderDrawer() {
           </button>
         </div>
 
-        {/* Step Progress Indicator */}
+        {/* React Bits Stepper Progress Bar */}
         {step !== 'success' && (
-          <div className="step-indicator">
-            {/* Step 1 */}
-            <div className="step-dot">
-              <div className={`step-dot-circle ${step === 'cart' ? 'active' : 'completed'}`}>
-                {step === 'cart' ? '1' : '✓'}
-              </div>
-              <span className={`step-label ${step === 'cart' ? 'active' : 'completed'}`}>سلة الطلب</span>
-            </div>
-            {/* Connector */}
-            <div className={`step-connector ${step === 'form' ? 'completed' : ''}`} />
-            {/* Step 2 */}
-            <div className="step-dot">
-              <div className={`step-dot-circle ${step === 'form' ? 'active' : 'idle'}`}>2</div>
-              <span className={`step-label ${step === 'form' ? 'active' : ''}`}>بيانات التوصيل</span>
-            </div>
-          </div>
+          <Stepper
+            initialStep={activeStepNumber}
+            stepTitles={['سلة الطلب', 'بيانات التوصيل']}
+            disableStepIndicators={items.length === 0}
+            onStepChange={(s) => {
+              if (s === 1) setStep('cart');
+              if (s === 2 && items.length > 0) setStep('form');
+            }}
+          >
+            <div />
+            <div />
+          </Stepper>
         )}
 
-        {/* Error Alert */}
+        {/* Error Alert using shadcn/ui */}
         {errorMessage && (
-          <div className="mx-4 mt-4 p-3 bg-red-50 border border-red-200 rounded-xl flex items-start space-x-2 space-x-reverse text-red-700 text-xs">
-            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-            <span>{errorMessage}</span>
+          <div className="mx-4 mt-4">
+            <Alert variant="destructive" className="text-right">
+              <AlertTriangle className="w-4 h-4 text-red-600" />
+              <AlertTitle className="text-red-950 font-bold text-xs">تعذر إكمال الطلب</AlertTitle>
+              <AlertDescription className="text-red-800 text-xs mt-1 leading-relaxed">
+                {errorMessage}
+              </AlertDescription>
+            </Alert>
           </div>
         )}
 
         {/* Content Body */}
         <div className="flex-grow overflow-y-auto p-4 sm:p-5">
-          {/* STEP 1: SUCCESS CONFIRMATION */}
+          {/* STEP 1: SUCCESS CONFIRMATION USING SHADCN/UI ALERT */}
           {step === 'success' ? (
-            <div className="py-8 text-center space-y-5">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-inner">
-                <CheckCircle2 className="w-8 h-8 sm:w-10 sm:h-10" />
-              </div>
-              <div className="space-y-2">
-                <h4 className="text-xl font-extrabold text-slate-900">تم إرسال الطلب بنجاح!</h4>
-                <p className="text-slate-600 text-xs leading-relaxed max-w-sm mx-auto">
-                  شكراً لتواصلك مع دينتيك DENTIQ. تم تسجيل طلبك وسيقوم فريق المبيعات والتجهيز الطبي بمراجعته والتواصل معك قريباً.
-                </p>
-              </div>
+            <div className="py-4 space-y-4 animate-in fade-in zoom-in-95 duration-300">
+              <Alert variant="success" className="text-right shadow-xs">
+                <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                <AlertTitle className="text-emerald-950 font-bold text-base">
+                  تم إرسال وتأكيد الطلب بنجاح!
+                </AlertTitle>
+                <AlertDescription className="text-emerald-800 text-xs mt-1.5 leading-relaxed">
+                  شكراً لتواصلك مع متجر دينتيك DENTIQ. تم تسجيل طلبك بنجاح وسيقوم فريق التجهيزات الطبية بمراجعته والتواصل معك لتأكيد الشحن قريباً.
+                </AlertDescription>
+              </Alert>
 
               {createdOrderRef && (
-                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs space-y-1 text-slate-700">
-                  <p className="text-slate-500">رقم المرجع للطلب:</p>
-                  <p className="font-mono font-bold text-sky-700 text-sm">{createdOrderRef}</p>
-                </div>
+                <Alert variant="clinical" className="text-right">
+                  <Info className="w-5 h-5 text-sky-600" />
+                  <AlertTitle className="text-sky-950 font-bold text-xs">
+                    رقم المرجع الخاص بطلبك:
+                  </AlertTitle>
+                  <AlertDescription className="font-mono font-bold text-sky-700 text-sm text-right mt-1">
+                    #{createdOrderRef}
+                  </AlertDescription>
+                </Alert>
               )}
 
-              <div className="pt-4">
+              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-2 text-right">
+                <p className="text-xs font-bold text-slate-700">خطوات المتابعة القادمة:</p>
+                <ul className="text-[11px] text-slate-600 space-y-1.5 list-disc list-inside">
+                  <li>سيتم التواصل معك عبر الهاتف للتأكيد المباشر.</li>
+                  <li>يتم تجهيز المنتجات المطلوبة وتغليفها طبياً.</li>
+                  <li>توصيل سريع ومباشر للعنوان المحدد.</li>
+                </ul>
+              </div>
+
+              <div className="pt-2">
                 <button
                   onClick={handleResetAndClose}
-                  className="w-full py-3 bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm rounded-xl transition-all shadow-md shadow-sky-600/20"
+                  className="w-full py-3.5 px-4 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs rounded-xl transition-all shadow-md touch-active"
                 >
-                  العودة للمتجر تصفح المزيد
+                  إغلاق والعودة للمتجر
                 </button>
               </div>
             </div>
           ) : step === 'cart' ? (
-            /* STEP 2: ITEMS LIST */
+            /* STEP 1: ITEMS LIST */
             <div className="space-y-4">
               {items.length === 0 ? (
                 <div className="py-16 text-center space-y-3">
@@ -284,40 +306,36 @@ export default function OrderDrawer() {
               )}
             </div>
           ) : (
-            /* STEP 3: CUSTOMER SHIPPING FORM */
+            /* STEP 2: CUSTOMER SHIPPING FORM */
             <form onSubmit={handleSubmitOrder} className="space-y-4">
-              <div className="bg-sky-50 p-3 rounded-xl border border-sky-100 flex items-center space-x-2 space-x-reverse text-sky-800 text-xs">
+              <div className="bg-sky-50 dark:bg-sky-950/40 p-3 rounded-xl border border-sky-100 dark:border-sky-800 flex items-center space-x-2 space-x-reverse text-sky-800 dark:text-sky-300 text-xs">
                 <ShieldCheck className="w-4 h-4 shrink-0" />
                 <span>الرجاء إدخال بيانات التوصيل بدقة لضمان معالجة طلبك وتأكيده سريعاً.</span>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">الاسم الكامل *</label>
-                <input
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">الاسم الكامل *</label>
+                <Input
                   type="text"
                   placeholder="د. أحمد علي..."
                   value={formData.customerName}
                   onChange={(e) => setFormData({ ...formData, customerName: e.target.value })}
-                  className={`w-full px-3 py-2 text-xs bg-slate-50 border rounded-lg focus:outline-none focus:ring-2 ${
-                    formErrors.customerName
-                      ? 'border-red-400 focus:ring-red-200'
-                      : 'border-slate-200 focus:ring-sky-500/20 focus:border-sky-500'
+                  className={`w-full text-xs ${
+                    formErrors.customerName ? 'border-red-500 focus-visible:ring-red-500' : ''
                   }`}
                 />
                 {formErrors.customerName && <p className="text-red-500 text-[11px] mt-1">{formErrors.customerName}</p>}
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف *</label>
-                <input
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">رقم الهاتف *</label>
+                <Input
                   type="tel"
                   placeholder="07XXXXXXXXX"
                   value={formData.phoneNumber}
                   onChange={(e) => setFormData({ ...formData, phoneNumber: e.target.value })}
-                  className={`w-full px-3 py-2 text-xs bg-slate-50 border rounded-lg focus:outline-none focus:ring-2 ${
-                    formErrors.phoneNumber
-                      ? 'border-red-400 focus:ring-red-200'
-                      : 'border-slate-200 focus:ring-sky-500/20 focus:border-sky-500'
+                  className={`w-full text-xs ${
+                    formErrors.phoneNumber ? 'border-red-500 focus-visible:ring-red-500' : ''
                   }`}
                 />
                 {formErrors.phoneNumber && <p className="text-red-500 text-[11px] mt-1">{formErrors.phoneNumber}</p>}
@@ -325,32 +343,28 @@ export default function OrderDrawer() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">المدينة *</label>
-                  <input
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">المدينة *</label>
+                  <Input
                     type="text"
                     placeholder="بغداد، أربيل..."
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className={`w-full px-3 py-2 text-xs bg-slate-50 border rounded-lg focus:outline-none focus:ring-2 ${
-                      formErrors.city
-                        ? 'border-red-400 focus:ring-red-200'
-                        : 'border-slate-200 focus:ring-sky-500/20 focus:border-sky-500'
+                    className={`w-full text-xs ${
+                      formErrors.city ? 'border-red-500 focus-visible:ring-red-500' : ''
                     }`}
                   />
                   {formErrors.city && <p className="text-red-500 text-[11px] mt-1">{formErrors.city}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">المنطقة / الحي *</label>
-                  <input
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">المنطقة / الحي *</label>
+                  <Input
                     type="text"
                     placeholder="المنصور، الكرادة..."
                     value={formData.area}
                     onChange={(e) => setFormData({ ...formData, area: e.target.value })}
-                    className={`w-full px-3 py-2 text-xs bg-slate-50 border rounded-lg focus:outline-none focus:ring-2 ${
-                      formErrors.area
-                        ? 'border-red-400 focus:ring-red-200'
-                        : 'border-slate-200 focus:ring-sky-500/20 focus:border-sky-500'
+                    className={`w-full text-xs ${
+                      formErrors.area ? 'border-red-500 focus-visible:ring-red-500' : ''
                     }`}
                   />
                   {formErrors.area && <p className="text-red-500 text-[11px] mt-1">{formErrors.area}</p>}
@@ -358,16 +372,14 @@ export default function OrderDrawer() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">عنوان التوصيل التفصيلي *</label>
-                <textarea
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">عنوان التوصيل التفصيلي *</label>
+                <Textarea
                   rows={2}
                   placeholder="اسم العيادة / الشارع / المبنى..."
                   value={formData.deliveryAddress}
                   onChange={(e) => setFormData({ ...formData, deliveryAddress: e.target.value })}
-                  className={`w-full px-3 py-2 text-xs bg-slate-50 border rounded-lg focus:outline-none focus:ring-2 ${
-                    formErrors.deliveryAddress
-                      ? 'border-red-400 focus:ring-red-200'
-                      : 'border-slate-200 focus:ring-sky-500/20 focus:border-sky-500'
+                  className={`w-full text-xs min-h-[60px] resize-none ${
+                    formErrors.deliveryAddress ? 'border-red-500 focus-visible:ring-red-500' : ''
                   }`}
                 />
                 {formErrors.deliveryAddress && (
@@ -376,13 +388,13 @@ export default function OrderDrawer() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">ملاحظات إضافية (اختياري)</label>
-                <textarea
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">ملاحظات إضافية (اختياري)</label>
+                <Textarea
                   rows={2}
                   placeholder="أي معلومات إضافية للتجهيز..."
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
+                  className="w-full text-xs min-h-[60px] resize-none"
                 />
               </div>
             </form>

@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Noto_Sans_Arabic } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Noto_Sans_Arabic, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { OrderProvider } from "../context/OrderContext";
 import { ErrorBoundary } from "../components/ErrorBoundary";
@@ -10,9 +10,19 @@ import { ToastProvider } from "../components/ui/toast";
 
 const notoSansArabic = Noto_Sans_Arabic({
   subsets: ["arabic"],
-  variable: "--font-noto-sans-arabic",
   weight: ["400", "500", "600", "700"],
+  variable: "--font-noto-sans-arabic",
   display: "swap",
+});
+
+const fontSans = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+});
+
+const fontMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
@@ -30,14 +40,33 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#020617" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar" dir="rtl" className={notoSansArabic.variable} suppressHydrationWarning>
-      <body className="font-sans bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col selection:bg-sky-500 selection:text-white" suppressHydrationWarning>
+    <html
+      lang="ar"
+      dir="rtl"
+      className={`${notoSansArabic.variable} ${fontSans.variable} ${fontMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body
+        className="font-sans bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased min-h-screen flex flex-col selection:bg-sky-500 selection:text-white transition-colors duration-300"
+        suppressHydrationWarning
+      >
         <ErrorBoundary>
           <ToastProvider>
             <OrderProvider>

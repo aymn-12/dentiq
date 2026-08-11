@@ -25,26 +25,26 @@ const requiredInfo = [
 
 export default function DmcaPage() {
   return (
-    <div className="min-h-screen bg-slate-50/40">
+    <div className="min-h-screen bg-slate-50/40 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
 
       {/* Header */}
-      <div className="bg-white border-b border-slate-100">
+      <div className="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 transition-colors duration-300">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-bold text-sky-600 hover:text-sky-700 transition-colors mb-6"
+            className="inline-flex items-center gap-2 text-xs font-bold text-sky-600 dark:text-sky-400 hover:text-sky-700 transition-colors mb-6"
           >
             <ArrowLeft className="w-3.5 h-3.5 rotate-180" /> العودة للرئيسية
           </Link>
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-100 flex items-center justify-center shrink-0 mt-1">
-              <Copyright className="w-6 h-6 text-amber-600" />
+            <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-100 dark:border-amber-900 flex items-center justify-center shrink-0 mt-1">
+              <Copyright className="w-6 h-6 text-amber-600 dark:text-amber-400" />
             </div>
             <div>
-              <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
                 حقوق الملكية الفكرية — DMCA
               </h1>
-              <p className="text-slate-500 text-sm mt-1">
+              <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">
                 آخر تحديث: {new Date().toLocaleDateString('ar-IQ', { year: 'numeric', month: 'long', day: 'numeric' })}
               </p>
             </div>
@@ -55,8 +55,8 @@ export default function DmcaPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
 
         {/* Intro */}
-        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6 text-right">
-          <p className="text-sm text-amber-900 leading-relaxed font-medium">
+        <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 rounded-2xl p-6 text-right">
+          <p className="text-sm text-amber-900 dark:text-amber-200 leading-relaxed font-medium">
             تحترم منصة <strong>دينتيك DENTIQ</strong> حقوق الملكية الفكرية وتلتزم بأحكام قانون الألفية الثالثة
             للحقوق الرقمية (<strong>DMCA</strong>). إذا كنت تعتقد أن أياً من محتوياتنا ينتهك
             حقوق ملكيتك الفكرية، يُرجى اتباع الإجراءات الموضحة أدناه.
@@ -64,12 +64,12 @@ export default function DmcaPage() {
         </div>
 
         {/* What we protect */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-6 space-y-4 text-right">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4 text-right transition-colors duration-300">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-sky-50 flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-4 h-4 text-sky-600" />
+            <div className="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-950/60 flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-4 h-4 text-sky-600 dark:text-sky-400" />
             </div>
-            <h2 className="text-base font-black text-slate-900">ما الذي يحميه هذا القانون؟</h2>
+            <h2 className="text-base font-black text-slate-900 dark:text-white">ما الذي يحميه هذا القانون؟</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {[
@@ -80,26 +80,26 @@ export default function DmcaPage() {
               'المواصفات التقنية الحصرية',
               'الكتالوجات والأدلة المنشورة',
             ].map((item) => (
-              <div key={item} className="flex items-center gap-2.5 bg-slate-50 rounded-xl px-4 py-3">
+              <div key={item} className="flex items-center gap-2.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl px-4 py-3 border border-transparent dark:border-slate-800">
                 <span className="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0" />
-                <span className="text-sm font-medium text-slate-700">{item}</span>
+                <span className="text-sm font-medium text-slate-700 dark:text-slate-300">{item}</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Required info */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-6 space-y-4 text-right">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4 text-right transition-colors duration-300">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-sky-50 flex items-center justify-center shrink-0">
-              <FileText className="w-4 h-4 text-sky-600" />
+            <div className="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-950/60 flex items-center justify-center shrink-0">
+              <FileText className="w-4 h-4 text-sky-600 dark:text-sky-400" />
             </div>
-            <h2 className="text-base font-black text-slate-900">المعلومات المطلوبة في إشعار DMCA</h2>
+            <h2 className="text-base font-black text-slate-900 dark:text-white">المعلومات المطلوبة في إشعار DMCA</h2>
           </div>
           <ul className="space-y-3">
             {requiredInfo.map((item, i) => (
-              <li key={i} className="flex items-start gap-3 text-sm text-slate-600 leading-relaxed">
-                <span className="w-5 h-5 rounded-full bg-sky-100 text-sky-700 font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+              <li key={i} className="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <span className="w-5 h-5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">
                   {i + 1}
                 </span>
                 {item}
@@ -109,22 +109,22 @@ export default function DmcaPage() {
         </div>
 
         {/* Process Steps */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-6 space-y-5 text-right">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-5 text-right transition-colors duration-300">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-sky-50 flex items-center justify-center shrink-0">
-              <Scale className="w-4 h-4 text-sky-600" />
+            <div className="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-950/60 flex items-center justify-center shrink-0">
+              <Scale className="w-4 h-4 text-sky-600 dark:text-sky-400" />
             </div>
-            <h2 className="text-base font-black text-slate-900">إجراءات معالجة الإشعار</h2>
+            <h2 className="text-base font-black text-slate-900 dark:text-white">إجراءات معالجة الإشعار</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {steps.map((step) => (
-              <div key={step.num} className="relative bg-slate-50 rounded-2xl p-5 border border-slate-100">
-                <span className="text-3xl font-black text-slate-200 absolute top-4 left-4 font-mono leading-none">
+              <div key={step.num} className="relative bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-5 border border-slate-100 dark:border-slate-800">
+                <span className="text-3xl font-black text-slate-200 dark:text-slate-700 absolute top-4 left-4 font-mono leading-none">
                   {step.num}
                 </span>
                 <div className="relative space-y-1.5">
-                  <h3 className="text-sm font-black text-slate-900">{step.title}</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">{step.desc}</p>
+                  <h3 className="text-sm font-black text-slate-900 dark:text-white">{step.title}</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{step.desc}</p>
                 </div>
               </div>
             ))}
@@ -132,14 +132,14 @@ export default function DmcaPage() {
         </div>
 
         {/* Counter Notice */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-6 space-y-4 text-right">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4 text-right transition-colors duration-300">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-emerald-50 flex items-center justify-center shrink-0">
-              <Clock className="w-4 h-4 text-emerald-600" />
+            <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center shrink-0">
+              <Clock className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             </div>
-            <h2 className="text-base font-black text-slate-900">الرد المضاد (Counter Notice)</h2>
+            <h2 className="text-base font-black text-slate-900 dark:text-white">الرد المضاد (Counter Notice)</h2>
           </div>
-          <p className="text-sm text-slate-600 leading-relaxed">
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             إذا أُزيل محتواك بموجب إشعار DMCA وتعتقد أن الإزالة كانت خاطئة أو نتيجة تعريف خاطئ،
             يحق لك تقديم رد مضاد رسمي خلال <strong>10 أيام عمل</strong> من استلام إشعار الإزالة.
             يجب أن يتضمن الرد المضاد:
@@ -152,7 +152,7 @@ export default function DmcaPage() {
               'موافقتك على اختصاص المحكمة المحلية.',
               'معلومات الاتصال الكاملة.',
             ].map((item, i) => (
-              <li key={i} className="flex items-start gap-2.5 text-sm text-slate-600">
+              <li key={i} className="flex items-start gap-2.5 text-sm text-slate-600 dark:text-slate-300">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0" />
                 {item}
               </li>
@@ -161,11 +161,11 @@ export default function DmcaPage() {
         </div>
 
         {/* Warning */}
-        <div className="flex items-start gap-3 bg-red-50 border border-red-200 rounded-2xl p-5 text-right">
+        <div className="flex items-start gap-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-2xl p-5 text-right">
           <AlertTriangle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <p className="text-sm font-bold text-red-800">تحذير: إشعارات DMCA الكاذبة</p>
-            <p className="text-xs text-red-700 leading-relaxed">
+            <p className="text-sm font-bold text-red-800 dark:text-red-300">تحذير: إشعارات DMCA الكاذبة</p>
+            <p className="text-xs text-red-700 dark:text-red-400 leading-relaxed">
               تقديم إشعار DMCA كاذب أو مضلل عمداً قد يُعرّضك للمسؤولية القانونية وفقاً
               للمادة 512(f) من قانون DMCA، بما في ذلك التعويضات والأتعاب القانونية.
             </p>
@@ -188,9 +188,9 @@ export default function DmcaPage() {
         </div>
 
         {/* Link to Privacy */}
-        <div className="text-center text-xs text-slate-400 pb-4">
+        <div className="text-center text-xs text-slate-400 dark:text-slate-500 pb-4">
           اطّلع أيضاً على{' '}
-          <Link href="/privacy" className="text-sky-600 hover:text-sky-700 font-bold underline underline-offset-2">
+          <Link href="/privacy" className="text-sky-600 dark:text-sky-400 hover:text-sky-700 font-bold underline underline-offset-2">
             سياسة الخصوصية
           </Link>
         </div>
