@@ -160,7 +160,7 @@ function ProductsContent() {
       <div className="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-1">
           <p className="text-xs font-bold text-sky-600 dark:text-sky-400 uppercase tracking-wider">الكتالوج الطبي الشامل</p>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight break-words">
             مستلزمات وتجهيزات طب الأسنان
           </h1>
           <p className="text-slate-400 dark:text-slate-400 text-xs sm:text-sm">
@@ -278,7 +278,7 @@ function ProductsContent() {
 
         {/* ─── Main Products Grid ─── */}
         {loading ? (
-          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
             {Array.from({ length: 8 }).map((_, i) => (
               <ProductSkeleton key={i} />
             ))}
@@ -300,6 +300,7 @@ function ProductsContent() {
             </div>
             <div className="space-y-2">
               <h3 className="text-base font-bold text-slate-800 dark:text-slate-200">لم يتم العثور على منتجات مطابقة</h3>
+              <h3 className="text-base font-bold text-slate-800 dark:text-slate-200 break-words">لم يتم العثور على منتجات مطابقة</h3>
               <p className="text-slate-400 dark:text-slate-500 text-xs max-w-xs mx-auto">
                 حاول تغيير كلمة البحث أو إعادة ضبط الفلاتر لعرض جميع المنتجات.
               </p>
@@ -310,7 +311,7 @@ function ProductsContent() {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 pb-8 sm:pb-0">
               {products.map((product, i) => (
                 <div
                   key={product._id}

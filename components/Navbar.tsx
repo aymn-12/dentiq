@@ -90,7 +90,7 @@ export default function Navbar() {
 
   const navLinks = [
     { href: '/', label: 'الرئيسية', icon: Home },
-    { href: '/products', label: 'الكتالوج', icon: LayoutGrid },
+    { href: '/products', label: 'المنتجات', icon: LayoutGrid },
   ];
 
   const isActive = (href: string) => {
@@ -103,7 +103,7 @@ export default function Navbar() {
       <header className="sticky top-3 z-40 w-full pointer-events-none transition-colors duration-300">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 pointer-events-auto">
         {/* Veluno-Style Floating Pill Navbar with Full Dark Mode Support */}
-        <div className="relative rounded-full bg-white/95 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-md shadow-slate-900/5 px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between transition-colors duration-300">
+        <div className="relative w-fit sm:w-full rounded-full bg-white/95 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-md shadow-slate-900/5 px-5 sm:px-6 h-14 sm:h-16 flex items-center justify-between transition-colors duration-300">
           
           {/* Brand Logo (RTL Right side) */}
           <Link href="/" className="flex items-center gap-2.5 group min-w-0">
@@ -218,7 +218,7 @@ export default function Navbar() {
               href="https://wa.me/9647833666410"
               target="_blank"
               rel="noopener noreferrer"
-              className="h-9 w-9 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 dark:hover:bg-emerald-500 hover:text-white border border-emerald-200/80 dark:border-emerald-800/80 flex items-center justify-center transition-all duration-300 shrink-0 shadow-2xs"
+              className="hidden sm:flex h-9 w-9 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 dark:hover:bg-emerald-500 hover:text-white border border-emerald-200/80 dark:border-emerald-800/80 items-center justify-center transition-all duration-300 shrink-0 shadow-2xs"
               aria-label="تواصل عبر الواتساب"
               title="تواصل مباشر عبر الواتساب"
             >
@@ -229,11 +229,10 @@ export default function Navbar() {
             <Button
               onClick={openDrawer}
               size="sm"
-              className="rounded-full bg-slate-900 dark:bg-sky-600 hover:bg-sky-600 dark:hover:bg-sky-500 text-white font-bold text-xs gap-2 px-3.5 sm:px-4 shadow-sm transition-all duration-300"
+              className="hidden sm:flex rounded-full bg-slate-900 dark:bg-sky-600 hover:bg-sky-600 dark:hover:bg-sky-500 text-white font-bold text-xs gap-2 px-3.5 sm:px-4 shadow-sm transition-all duration-300"
             >
               <ShoppingBag className="w-3.5 h-3.5" />
-              <span suppressHydrationWarning className="hidden sm:inline">الطلب المباشر</span>
-              <span suppressHydrationWarning className="sm:hidden">الطلب</span>
+              <span suppressHydrationWarning>الطلب المباشر</span>
               {totalCount > 0 && (
                 <span className="w-5 h-5 rounded-full bg-sky-500 dark:bg-white dark:text-slate-900 text-white text-[10px] font-black flex items-center justify-center shadow-xs">
                   {totalCount}

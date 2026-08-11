@@ -143,7 +143,7 @@ export default function ProductCard({
       {/* Header & Title */}
       <CardHeader>
         <Link href={`/products/${product._id}`} className="block">
-          <CardTitle className="line-clamp-2 sm:line-clamp-1">
+          <CardTitle className="text-sm font-bold line-clamp-2">
             {product.name}
           </CardTitle>
         </Link>
@@ -168,8 +168,8 @@ export default function ProductCard({
           <div className="w-full space-y-1.5 sm:space-y-2">
             {/* Qty + Add Row */}
             <div className="flex items-center gap-1.5 sm:gap-2">
-              {/* Quantity Stepper */}
-              <div className="flex items-center rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 shrink-0">
+              {/* Quantity Stepper (Hidden on mobile for space) */}
+              <div className="hidden sm:flex items-center rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 shrink-0">
                 <button
                   type="button"
                   onClick={(e) => { e.preventDefault(); setSelectedQty((q) => Math.max(1, q - 1)); }}
