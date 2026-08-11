@@ -223,7 +223,7 @@ export default function HomePage() {
                 <div className="w-5 h-5 rounded-md bg-sky-50 dark:bg-sky-950/40 flex items-center justify-center">
                   <Package className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
                 </div>
-                <p className="text-xs font-bold text-slate-600 dark:text-slate-400">صنف ومعدة متوفرة</p>
+                <p className="text-xs font-bold text-slate-600 dark:text-slate-400">منتجات متوفرة</p>
               </div>
             </div>
 
