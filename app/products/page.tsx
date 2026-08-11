@@ -6,6 +6,7 @@ import { fetchProducts, fetchCategories } from '../../lib/api';
 import { Product, Category } from '../../types';
 import { useDebounce } from '../../hooks/useDebounce';
 import ProductCard from '../../components/ProductCard';
+import { ProductQuickViewModal } from '../../components/ProductQuickViewModal';
 import { Button } from '../../components/ui/button';
 import {
   Search,
@@ -77,6 +78,7 @@ function ProductsContent() {
   const [page, setPage] = useState(initialPage);
   const [pagination, setPagination] = useState({ page: 1, limit: 12, total: 0, pages: 1 });
   const [showFilters, setShowFilters] = useState(false);
+  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
   // Sync state from URL query parameters on navigation
   useEffect(() => {
@@ -321,6 +323,7 @@ function ProductsContent() {
                   <ProductCard
                     product={product}
                     categoryName={categoryMap[product.categoryId]}
+                    onQuickView={(p) => setQuickViewProduct(p)}
                   />
                 </div>
               ))}
@@ -382,6 +385,11 @@ function ProductsContent() {
           </>
         )}
       </div>
+
+      <ProductQuickViewModal
+        product={quickViewProduct}
+        onClose={() => setQuickViewProduct(null)}
+      />
     </div>
   );
 }
