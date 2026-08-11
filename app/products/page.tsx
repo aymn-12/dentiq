@@ -212,7 +212,7 @@ function ProductsContent() {
           </div>
 
           {/* Collapsible Category Chips (Touch Scrollable on Mobile) */}
-          {(showFilters || hasActiveFilters) && categories.length > 0 && (
+          {categories.length > 0 && (
             <div className="border-t border-slate-100 dark:border-slate-800 p-4 space-y-4">
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
