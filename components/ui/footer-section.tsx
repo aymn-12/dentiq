@@ -38,12 +38,6 @@ function Footerdemo() {
               <Link href="/products" className="block transition-colors hover:text-primary">
                 كتالوج المنتجات
               </Link>
-              <Link href="/privacy" className="block transition-colors hover:text-primary">
-                سياسة الخصوصية
-              </Link>
-              <Link href="/dmca" className="block transition-colors hover:text-primary">
-                حقوق الملكية DMCA
-              </Link>
             </nav>
           </div>
 
@@ -124,12 +118,6 @@ function Footerdemo() {
             <span>متجر دينتيك DENTIQ.</span>
           </p>
           <nav className="flex gap-4 text-sm font-semibold">
-            <Link href="/privacy" className="transition-colors hover:text-primary">
-              سياسة الخصوصية
-            </Link>
-            <Link href="/dmca" className="transition-colors hover:text-primary">
-              حقوق الملكية DMCA
-            </Link>
           </nav>
         </div>
       </div>

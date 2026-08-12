@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Product } from '../types';
+import { useQueryClient } from '@tanstack/react-query';
+import { fetchProductById } from '../lib/api';
 import { useOrder } from '../context/OrderContext';
 import {
   ShoppingBag,
@@ -14,13 +16,6 @@ import {
   Minus,
   AlertCircle,
 } from 'lucide-react';
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardContent,
-  CardFooter,
-} from '@/components/ui/card';
 
 interface ProductCardProps {
   product: Product;
@@ -39,6 +34,7 @@ export default function ProductCard({
   const [selectedQty, setSelectedQty] = useState(1);
   const [isAdded, setIsAdded] = useState(false);
   const [imgError, setImgError] = useState(false);
+  const queryClient = useQueryClient();
 
   const isAvailable = product.stock > 0 && product.isActive !== false;
   const existingInOrder = items.find((i) => i.product._id === product._id);
@@ -69,10 +65,22 @@ export default function ProductCard({
     openDrawer();
   };
 
+  const handlePrefetch = () => {
+    queryClient.prefetchQuery({
+      queryKey: ['product', product._id],
+      queryFn: () => fetchProductById(product._id),
+      staleTime: 5 * 60 * 1000,
+    });
+  };
+
   return (
-    <Card>
-      {/* Top Image Container */}
-      <div className="relative aspect-4/3 w-full bg-slate-50 dark:bg-slate-800/60 overflow-hidden card-image-zoom">
+    <div 
+      onMouseEnter={handlePrefetch}
+      onTouchStart={handlePrefetch}
+      className="group/card relative flex flex-col overflow-hidden rounded-xl sm:rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md transition-all duration-300 h-full"
+    >
+      {/* Image */}
+      <div className="relative aspect-square sm:aspect-4/3 w-full bg-slate-50 dark:bg-slate-800/60 overflow-hidden">
         {primaryImage ? (
           <Image
             src={primaryImage}
@@ -95,32 +103,32 @@ export default function ProductCard({
           />
         )}
 
-        {/* Subtle gradient overlay on hover */}
+        {/* Gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/30 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
-        {/* Category Badge — top right */}
+        {/* Category Badge */}
         {categoryName && (
-          <div className="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 z-10 max-w-[50%] sm:max-w-[60%] truncate">
-            <span className="px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[8px] sm:text-[10px] font-bold bg-white/95 dark:bg-slate-900/95 text-sky-700 dark:text-sky-400 backdrop-blur-md border border-sky-200/80 dark:border-sky-800/80 shadow-xs block truncate">
+          <div className="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 z-10 max-w-[55%] truncate">
+            <span className="px-1.5 py-0.5 sm:px-2 sm:py-0.5 rounded-md sm:rounded-lg text-[7px] sm:text-[10px] font-bold bg-white/95 dark:bg-slate-900/95 text-sky-700 dark:text-sky-400 backdrop-blur-md border border-sky-200/80 dark:border-sky-800/80 shadow-xs block truncate">
               {categoryName}
             </span>
           </div>
         )}
 
-        {/* Stock Status Badge — top left */}
-        <div className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 z-10">
+        {/* Stock Badge */}
+        <div className="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 z-10">
           {isAvailable ? (
-            <span className="px-2 py-0.5 sm:py-1 rounded-lg text-[9px] sm:text-[10px] font-bold bg-emerald-600 text-white backdrop-blur-md flex items-center gap-1 shadow-xs">
+            <span className="px-1.5 py-0.5 sm:px-2 sm:py-0.5 rounded-md sm:rounded-lg text-[7px] sm:text-[10px] font-bold bg-emerald-600 text-white backdrop-blur-md shadow-xs">
               متوفر
             </span>
           ) : (
-            <span className="px-2 py-0.5 sm:py-1 rounded-lg text-[9px] sm:text-[10px] font-bold bg-slate-100/95 dark:bg-slate-800/95 text-slate-500 dark:text-slate-400 backdrop-blur-md border border-slate-200 dark:border-slate-700 shadow-xs">
+            <span className="px-1.5 py-0.5 sm:px-2 sm:py-0.5 rounded-md sm:rounded-lg text-[7px] sm:text-[10px] font-bold bg-slate-100/95 dark:bg-slate-800/95 text-slate-500 dark:text-slate-400 backdrop-blur-md border border-slate-200 dark:border-slate-700 shadow-xs">
               غير متوفر
             </span>
           )}
         </div>
 
-        {/* Quick View Overlay (Hover on Desktop, Tap area on Mobile) */}
+        {/* Quick View Overlay */}
         <div
           onClick={(e) => {
             if (onQuickView) {
@@ -140,40 +148,40 @@ export default function ProductCard({
         </div>
       </div>
 
-      {/* Header & Title */}
-      <CardHeader className="p-2 sm:p-4 pb-0 sm:pb-0">
+      {/* Title */}
+      <div className="px-2 pt-2 sm:px-3.5 sm:pt-3">
         <Link href={`/products/${product._id}`} className="block">
-          <CardTitle className="text-xs sm:text-sm font-bold line-clamp-2 leading-snug">
+          <h3 className="text-[11px] sm:text-sm font-bold text-slate-800 dark:text-slate-100 line-clamp-2 leading-tight sm:leading-snug group-hover/card:text-sky-600 dark:group-hover/card:text-sky-400 transition-colors">
             {product.name}
-          </CardTitle>
+          </h3>
         </Link>
-      </CardHeader>
+      </div>
 
-      {/* Content & Price */}
-      <CardContent className="p-2 sm:p-4 pt-1 sm:pt-2 space-y-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-2 pt-1">
-          <span className="text-[8px] sm:text-[10px] text-slate-400 dark:text-slate-500 font-bold">السعر الطبي</span>
-          <div className="flex items-baseline gap-1">
-            <span className="text-xs sm:text-base font-black text-slate-900 dark:text-white tracking-tight leading-none">
-              {product.price ? product.price.toLocaleString('en-US') : 0}
-            </span>
-            <span className="text-[8px] sm:text-[10px] font-extrabold text-sky-600 dark:text-sky-400 leading-none">د.ع</span>
-          </div>
+      {/* Price */}
+      <div className="px-2 pt-1 sm:px-3.5 sm:pt-1.5 flex items-baseline justify-between">
+        <span className="text-[7px] sm:text-[10px] text-slate-400 dark:text-slate-500 font-bold">السعر الطبي</span>
+        <div className="flex items-baseline gap-0.5 sm:gap-1">
+          <span className="text-[11px] sm:text-base font-black text-slate-900 dark:text-white tracking-tight leading-none">
+            {product.price ? product.price.toLocaleString('en-US') : 0}
+          </span>
+          <span className="text-[7px] sm:text-[10px] font-extrabold text-sky-600 dark:text-sky-400 leading-none">د.ع</span>
         </div>
-      </CardContent>
+      </div>
 
-      {/* Footer & Actions */}
-      <CardFooter className="p-2 sm:p-4 pt-0 flex-col space-y-2">
+      {/* Spacer to push buttons to bottom */}
+      <div className="flex-grow" />
+
+      {/* Actions */}
+      <div className="p-2 sm:p-3.5 pt-1.5 sm:pt-2 space-y-1.5 sm:space-y-2">
         {isAvailable ? (
-          <div className="w-full space-y-1.5 sm:space-y-2">
-            {/* Mobile: 2 columns. Desktop: 1 column + Qty */}
-            <div className="flex gap-1.5 sm:gap-2">
-              {/* Quantity Stepper (Desktop only) */}
-              <div className="hidden sm:flex items-center rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 shrink-0">
+          <>
+            {/* Desktop: Qty stepper + Add */}
+            <div className="hidden sm:flex gap-2">
+              <div className="flex items-center rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 shrink-0">
                 <button
                   type="button"
                   onClick={(e) => { e.preventDefault(); setSelectedQty((q) => Math.max(1, q - 1)); }}
-                  className="w-7 h-7 sm:w-7 sm:h-7 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 active:bg-slate-300 transition-colors touch-active"
+                  className="w-7 h-7 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 active:bg-slate-300 transition-colors"
                   aria-label="إنقاص"
                 >
                   <Minus className="w-3.5 h-3.5" />
@@ -182,61 +190,75 @@ export default function ProductCard({
                 <button
                   type="button"
                   onClick={(e) => { e.preventDefault(); setSelectedQty((q) => Math.min(product.stock, q + 1)); }}
-                  className="w-7 h-7 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 active:bg-slate-300 transition-colors touch-active"
+                  className="w-7 h-7 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 active:bg-slate-300 transition-colors"
                   aria-label="زيادة"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
               </div>
-
-              {/* Add to Order Button */}
               <button
                 onClick={handleAdd}
-                className={`flex-1 h-7 sm:h-8 rounded-lg text-[9px] sm:text-[11px] font-bold flex items-center justify-center gap-1 transition-all duration-200 touch-active ${
+                className={`flex-1 h-8 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 transition-all duration-200 ${
                   isAdded
                     ? 'bg-emerald-500 text-white shadow-sm'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-950/50 hover:text-sky-700 dark:hover:text-sky-300 border border-slate-200 dark:border-slate-700'
                 }`}
               >
                 {isAdded ? (
-                  <><CheckCircle className="w-3 h-3 sm:w-3.5 sm:h-3.5 animate-check-bounce" /> إضافة</>
+                  <><CheckCircle className="w-3.5 h-3.5 animate-check-bounce" /> إضافة</>
                 ) : (
-                  <><ShoppingBag className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> إضافة</>
+                  <><ShoppingBag className="w-3.5 h-3.5" /> إضافة</>
                 )}
-              </button>
-
-              {/* Quick Order Button (Mobile side-by-side) */}
-              <button
-                onClick={handleQuickOrder}
-                className="flex-1 sm:hidden h-7 rounded-lg text-[9px] font-bold bg-sky-600 hover:bg-sky-700 text-white flex items-center justify-center gap-1 transition-all duration-200 shadow-sm active:scale-[0.98] touch-active"
-              >
-                <Zap className="w-3 h-3" /> سريع
               </button>
             </div>
 
-            {/* Quick Order Button (Desktop full width) */}
+            {/* Desktop: Quick order full width */}
             <button
               onClick={handleQuickOrder}
-              className="hidden sm:flex w-full h-9 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white items-center justify-center gap-1.5 transition-all duration-200 shadow-sm active:scale-[0.98] touch-active"
+              className="hidden sm:flex w-full h-9 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white items-center justify-center gap-1.5 transition-all duration-200 shadow-sm active:scale-[0.98]"
             >
               <Zap className="w-3.5 h-3.5" /> طلب مباشر الآن
             </button>
 
+            {/* Mobile: Two buttons side by side */}
+            <div className="flex sm:hidden gap-1.5">
+              <button
+                onClick={handleAdd}
+                className={`flex-1 h-8 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1 transition-all duration-200 ${
+                  isAdded
+                    ? 'bg-emerald-500 text-white shadow-sm'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
+                }`}
+              >
+                {isAdded ? (
+                  <><CheckCircle className="w-3 h-3" /> تمت</>
+                ) : (
+                  <><ShoppingBag className="w-3 h-3" /> إضافة</>
+                )}
+              </button>
+              <button
+                onClick={handleQuickOrder}
+                className="flex-1 h-8 rounded-lg text-[10px] font-bold bg-sky-600 text-white flex items-center justify-center gap-1 transition-all duration-200 shadow-sm active:scale-[0.98]"
+              >
+                <Zap className="w-3 h-3" /> طلب سريع
+              </button>
+            </div>
+
             {existingInOrder && (
-              <p className="text-[10px] text-center text-sky-600 dark:text-sky-400 font-semibold">
+              <p className="text-[9px] sm:text-[10px] text-center text-sky-600 dark:text-sky-400 font-semibold">
                 محدد حالياً ({existingInOrder.quantity} قطعة)
               </p>
             )}
-          </div>
+          </>
         ) : (
           <button
             disabled
-            className="w-full h-8 sm:h-9 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-100 dark:bg-slate-800/80 text-slate-400 dark:text-slate-500 flex items-center justify-center gap-1.5 cursor-not-allowed"
+            className="w-full h-8 sm:h-9 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-bold bg-slate-100 dark:bg-slate-800/80 text-slate-400 dark:text-slate-500 flex items-center justify-center gap-1.5 cursor-not-allowed"
           >
             <AlertCircle className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> غير متوفر بالمخزون
           </button>
         )}
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   );
 }

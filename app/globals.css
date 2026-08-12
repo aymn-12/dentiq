@@ -2,8 +2,8 @@
 
 @custom-variant dark (&:is(.dark *));
 
-body {
-  font-family: 'Alexandria', 'Noto Sans Arabic', 'Readex Pro', system-ui, sans-serif !important;
+*, body, html {
+  font-family: 'Alexandria Variable', 'Alexandria', system-ui, sans-serif !important;
 }
 
 :root {
@@ -158,7 +158,7 @@ body {
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --font-sans: var(--font-sans);
+  --font-sans: 'Alexandria', 'Noto Sans Arabic', 'Readex Pro', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   --font-serif: 'Charter', serif;
 
