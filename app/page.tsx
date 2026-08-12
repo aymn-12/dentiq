@@ -101,7 +101,7 @@ export default function HomePage() {
               <div className="lg:col-span-6 space-y-6 sm:space-y-8 text-right order-2 lg:order-1">
                 {/* Main Veluno Headline */}
                 <div className="space-y-3">
-                  <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-[1.1]">
+                  <h1 className="text-3xl sm:text-5xl lg:text-5xl font-black text-slate-900 dark:text-white tracking-tight leading-snug">
                     تجهيزات ومعدات<br />
                     <span className="text-sky-600 dark:text-sky-400">طب الأسنان</span>
                   </h1>

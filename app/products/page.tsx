@@ -17,7 +17,6 @@ import {
   RefreshCw,
   PackageX,
   X,
-  SlidersHorizontal,
   Package,
   FlaskConical,
   ShieldCheck,
@@ -72,8 +71,7 @@ function ProductsContent() {
   const [searchInput, setSearchInput] = useState(q);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
-  const debouncedSearch = useDebounce(searchInput, 200); // reduced to 200ms
-  const [showFilters, setShowFilters] = useState(false);
+  const debouncedSearch = useDebounce(searchInput, 200);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
   // Sync input with URL
@@ -201,13 +199,12 @@ function ProductsContent() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        {/* ─── Filter Toolbar ─── */}
+        {/* ─── Search + Categories Toolbar ─── */}
         <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden transition-colors duration-300">
 
-          {/* Search bar with Autocomplete */}
-          <div className="p-4 flex items-center gap-3">
-            <div ref={searchRef} className="flex-1 relative">
-              {/* Input */}
+          {/* Search bar */}
+          <div className="p-4">
+            <div ref={searchRef} className="relative">
               <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none z-10">
                 {isSearching && searchInput.length > 0
                   ? <Loader2 className="w-4 h-4 animate-spin text-sky-500" />
@@ -230,10 +227,9 @@ function ProductsContent() {
                 suppressHydrationWarning
               />
 
-              {/* ── Autocomplete Dropdown ── */}
+              {/* Autocomplete Dropdown */}
               {showSuggestions && searchInput.trim().length >= 2 && (
                 <div className="absolute top-full right-0 left-0 mt-2 z-50 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl overflow-hidden">
-                  {/* Loading skeleton */}
                   {suggestionsLoading && (
                     <div className="p-3 space-y-2">
                       {[1, 2, 3].map((i) => (
@@ -247,8 +243,6 @@ function ProductsContent() {
                       ))}
                     </div>
                   )}
-
-                  {/* Results */}
                   {!suggestionsLoading && suggestions.length > 0 && (
                     <ul>
                       {suggestions.map((s) => (
@@ -258,30 +252,21 @@ function ProductsContent() {
                             onClick={() => handleSuggestionClick(s.id)}
                             className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-right"
                           >
-                            {/* Thumbnail */}
                             <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 overflow-hidden shrink-0 relative">
                               {s.thumbnail ? (
-                                <Image
-                                  src={s.thumbnail}
-                                  alt={s.name}
-                                  fill
-                                  unoptimized
-                                  className="object-cover"
-                                />
+                                <Image src={s.thumbnail} alt={s.name} fill unoptimized className="object-cover" />
                               ) : (
                                 <div className="w-full h-full flex items-center justify-center">
                                   <Package className="w-4 h-4 text-slate-400" />
                                 </div>
                               )}
                             </div>
-                            {/* Info */}
                             <div className="flex-1 min-w-0 text-right">
                               <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">{s.name}</p>
                               <p className="text-xs text-sky-600 dark:text-sky-400 font-bold">
                                 {s.price ? `${s.price.toLocaleString('en-US')} ر.س` : 'السعر عند الطلب'}
                               </p>
                             </div>
-                            {/* Stock badge */}
                             <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
                               s.stock > 0
                                 ? 'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400'
@@ -292,8 +277,6 @@ function ProductsContent() {
                           </button>
                         </li>
                       ))}
-
-                      {/* "See all results" footer */}
                       <li className="border-t border-slate-100 dark:border-slate-800">
                         <button
                           type="button"
@@ -308,8 +291,6 @@ function ProductsContent() {
                       </li>
                     </ul>
                   )}
-
-                  {/* No results */}
                   {!suggestionsLoading && suggestions.length === 0 && (
                     <div className="px-4 py-4 text-sm text-slate-400 text-center">
                       لا توجد نتائج لـ "{searchInput.trim()}"
@@ -318,74 +299,59 @@ function ProductsContent() {
                 </div>
               )}
             </div>
-
-            <button
-              onClick={() => setShowFilters(!showFilters)}
-              className={`h-11 px-4 rounded-xl border text-xs font-bold flex items-center gap-2 transition-all shrink-0 ${
-                showFilters || hasActiveFilters
-                  ? 'bg-sky-600 text-white border-sky-600'
-                  : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-              }`}
-            >
-              <SlidersHorizontal className="w-4 h-4" />
-              <span className="hidden sm:inline">الفلاتر</span>
-              {hasActiveFilters && (
-                <span className="w-5 h-5 rounded-full bg-white/30 text-[10px] font-black flex items-center justify-center">
-                  {(category ? 1 : 0) + (q ? 1 : 0)}
-                </span>
-              )}
-            </button>
           </div>
 
-          {/* Category chips */}
+          {/* ─── Category Tabs (always visible) ─── */}
           {categories.length > 0 && (
-            <div className="border-t border-slate-100 dark:border-slate-800 p-4 space-y-4">
-              <div className="space-y-2">
-                <div className="flex items-center gap-2 text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
-                  <Layers className="w-3.5 h-3.5 text-sky-500" />
-                  <span>التصنيفات الطبية</span>
-                </div>
-                <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide py-1 px-0.5 max-w-full">
-                  <button
-                    onClick={() => handleCategorySelect('')}
-                    className={`shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold border ${
-                      !category
-                        ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-                    }`}
-                  >
-                    جميع الأصناف
-                  </button>
-                  {categories.map((cat) => {
-                    const Icon = getCategoryIcon(cat.name);
-                    const isActive = category === cat._id;
-                    return (
-                      <button
-                        key={cat._id}
-                        onClick={() => handleCategorySelect(cat._id)}
-                        className={`shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold border flex items-center gap-1.5 ${
-                          isActive
-                            ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
-                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-                        }`}
-                      >
-                        <Icon className="w-3 h-3 shrink-0" />
-                        <span className="whitespace-nowrap">{cat.name}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {hasActiveFilters && (
+            <div className="border-t border-slate-100 dark:border-slate-800 px-3 pb-3 pt-2">
+              <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide">
+                {/* All button */}
                 <button
-                  onClick={clearAllFilters}
-                  className="flex items-center gap-1.5 text-[11px] font-bold text-slate-400 hover:text-red-500 transition-colors"
+                  onClick={() => handleCategorySelect('')}
+                  className={`shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
+                    !category
+                      ? 'bg-sky-600 text-white'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                  }`}
                 >
-                  <X className="w-3.5 h-3.5" />
-                  مسح جميع الفلاتر
+                  <Layers className="w-3.5 h-3.5 shrink-0" />
+                  <span className="whitespace-nowrap">الكل</span>
                 </button>
-              )}
+
+                {/* Separator */}
+                <div className="w-px h-5 bg-slate-200 dark:bg-slate-700 shrink-0" />
+
+                {/* Category buttons */}
+                {categories.map((cat) => {
+                  const Icon = getCategoryIcon(cat.name);
+                  const isActive = category === cat._id;
+                  return (
+                    <button
+                      key={cat._id}
+                      onClick={() => handleCategorySelect(cat._id)}
+                      className={`shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
+                        isActive
+                          ? 'bg-sky-600 text-white'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5 shrink-0" />
+                      <span className="whitespace-nowrap">{cat.name}</span>
+                    </button>
+                  );
+                })}
+
+                {/* Clear filter pill — only when active */}
+                {category && (
+                  <button
+                    onClick={clearAllFilters}
+                    className="shrink-0 flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold bg-red-50 dark:bg-red-900/20 text-red-500 dark:text-red-400 mr-auto"
+                  >
+                    <Layers className="w-3 h-3" />
+                    مسح
+                  </button>
+                )}
+              </div>
             </div>
           )}
         </div>
